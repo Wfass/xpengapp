@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  C1 阳极氧化铝面板 · 暗色（深灰拉丝阳极铝）双套色表。
+
+  取值来自 docs/design/24787809af8749759f5bfd420ad2e3e9.html（bot:UI 设计师定稿）。
+  资源名与 values/widget_colors.xml 完全一致，只换取值——暗色不是把明色反相：
+  强调色仍是 #D63D00，但高风险红提亮到 #FF6B5E 并改用深色前景。
+-->
+<resources>
+    <color name="widget_card_bg">#1F1E1B</color>
+    <color name="widget_card_border">#75726B</color>
+
+    <color name="widget_tile_bg">#282724</color>
+    <color name="widget_tile_border">#45433D</color>
+    <color name="widget_tile_bottom_edge">#11110F</color>
+
+    <color name="widget_ink">#F2F0EA</color>
+    <color name="widget_muted">#A8A49B</color>
+
+    <!-- 2×4 顶栏电量百分比：稿中暗色退到次要色（与 widget_muted 同值）。 -->
+    <color name="widget_percent">#A8A49B</color>
+
+    <color name="widget_track_empty">#34322D</color>
+    <color name="widget_track_fill">#F2F0EA</color>
+
+    <color name="widget_accent_bg">#D63D00</color>
+    <color name="widget_accent_fg">#FFFFFF</color>
+
+    <color name="widget_safe">#8E9B52</color>
+    <color name="widget_safe_dot">#8E9B52</color>
+    <color name="widget_safe_pill_bg">#282D1B</color>
+    <color name="widget_safe_pill_fg">#B6C478</color>
+
+    <color name="widget_danger_bg">#FF6B5E</color>
+    <color name="widget_danger_fg">#161614</color>
+    <color name="widget_danger_text">#FF6B5E</color>
+
+    <color name="widget_busy_danger_bg">#A94E47</color>
+    <color name="widget_busy_danger_fg">#FFFFFF</color>
+    <color name="widget_busy_text">#FF7847</color>
+
+    <color name="widget_offline_dot">#6B6860</color>
+</resources>

@@ -1,0 +1,205 @@
+apply plugin: "com.android.application"
+apply plugin: "org.jetbrains.kotlin.android"
+apply plugin: "com.facebook.react"
+
+/**
+ * This is the configuration block to customize your React Native Android app.
+ * By default you don't need to apply any configuration, just uncomment the lines you need.
+ */
+react {
+    // pnpm 的 hoisted 布局把 hermesc 放在 node_modules/hermes-compiler 下，
+    // RN 默认去 node_modules/react-native/sdks/hermesc 找，找不到会直接失败。
+    // hermesc 是分平台的预编译二进制，CI 在 Linux 上构建，写死 osx-bin 会直接找不到文件。
+    def hermescOs = System.getProperty("os.name").toLowerCase().contains("mac") ? "osx-bin" : "linux64-bin"
+    hermesCommand = file("../../../../node_modules/hermes-compiler/hermesc/${hermescOs}/hermesc").absolutePath
+    /* Folders */
+    //   The root of your project, i.e. where "package.json" lives. Default is '../..'
+    root = file("../../")
+    //   The folder where the react-native NPM package is. Default is ../../node_modules/react-native
+    reactNativeDir = file("../../../../node_modules/react-native")
+    //   The folder where the react-native Codegen package is. Default is ../../node_modules/@react-native/codegen
+    codegenDir = file("../../../../node_modules/@react-native/codegen")
+    //   The cli.js file which is the React Native CLI entrypoint. Default is ../../node_modules/react-native/cli.js
+    cliFile = file("../../../../node_modules/react-native/cli.js")
+
+    /* Variants */
+    //   The list of variants to that are debuggable. For those we're going to
+    //   skip the bundling of the JS bundle and the assets. Default is "debug", "debugOptimized".
+    //   If you add flavors like lite, prod, etc. you'll have to list your debuggableVariants.
+    // debuggableVariants = ["liteDebug", "liteDebugOptimized", "prodDebug", "prodDebugOptimized"]
+
+    /* Bundling */
+    //   A list containing the node command and its flags. Default is just 'node'.
+    // nodeExecutableAndArgs = ["node"]
+    //
+    //   The command to run when bundling. By default is 'bundle'
+    // bundleCommand = "ram-bundle"
+    //
+    //   The path to the CLI configuration file. Default is empty.
+    // bundleConfig = file(../rn-cli.config.js)
+    //
+    //   The name of the generated asset file containing your JS bundle
+    // bundleAssetName = "MyApplication.android.bundle"
+    //
+    //   The entry file for bundle generation. Default is 'index.android.js' or 'index.js'
+    // entryFile = file("../js/MyApplication.android.js")
+    //
+    //   A list of extra flags to pass to the 'bundle' commands.
+    //   See https://github.com/react-native-community/cli/blob/main/docs/commands.md#bundle
+    // extraPackagerArgs = []
+
+    /* Hermes Commands */
+    //   The hermes compiler command to run. By default it is 'hermesc'
+    // hermesCommand = "$rootDir/my-custom-hermesc/bin/hermesc"
+    //
+    //   The list of flags to pass to the Hermes compiler. By default is "-O", "-output-source-map"
+    // hermesFlags = ["-O", "-output-source-map"]
+
+    /* Autolinking */
+    autolinkLibrariesWithApp()
+}
+
+/**
+ * Set this to true to Run Proguard on Release builds to minify the Java bytecode.
+ */
+// 打开 R8：包体积与内存都受益；规则见 proguard-rules.pro
+def enableProguardInReleaseBuilds = true
+
+/**
+ * The preferred build flavor of JavaScriptCore (JSC)
+ *
+ * For example, to use the international variant, you can use:
+ * `def jscFlavor = io.github.react-native-community:jsc-android-intl:2026004.+`
+ *
+ * The international variant includes ICU i18n library and necessary data
+ * allowing to use e.g. `Date.toLocaleString` and `String.localeCompare` that
+ * give correct results when using with locales other than en-US. Note that
+ * this variant is about 6MiB larger per architecture than default.
+ */
+def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
+
+android {
+    ndkVersion rootProject.ext.ndkVersion
+    buildToolsVersion rootProject.ext.buildToolsVersion
+    compileSdk rootProject.ext.compileSdkVersion
+
+    namespace "com.logiconsole.xpcarinfo"
+
+    // 字体不能被压缩：Typeface.createFromAsset 只认 STORED 条目，
+    // 打包成 Defl:N 时图标字体静默失效（所有图标渲染成方框）。
+    androidResources {
+        noCompress 'ttf', 'otf'
+    }
+
+    defaultConfig {
+        applicationId "com.logiconsole.xpcarinfo"
+        minSdkVersion rootProject.ext.minSdkVersion
+        targetSdkVersion rootProject.ext.targetSdkVersion
+        // versionCode 取构建时刻的 epoch 分钟数（约 2.9e7，远低于上限 2.1e9），
+        // 除非显式用 -PxpVersionCode 覆盖。
+        //
+        // 原来 CI 用 run_number + 1000、本地回退到 1，两套号段互不相干：只要本地
+        // 手动传过一个比 CI 大的号（2024-01-19 本地到 1031，CI 才到 1011），此后
+        // 所有正式版都会被系统当成降级包拒装，而 CI 的 run_number 涨得很慢，追不上。
+        // 时间戳天然单调、与构建来源无关，本地与 CI 撞号的可能性为零。
+        // 用属性赋值而不是 versionCode(...) 方法调用：AGP 9 的 defaultConfig 上
+        // 这两个是属性，调用式写法会把 getter 的返回值当闭包调，报 "Value is null"。
+        versionCode = (project.findProperty("xpVersionCode")
+            ?: (System.currentTimeMillis() / 60000L)).toLong().toInteger()
+        // CI 用 tag 推导后经 -P 传进来；本地构建回退到这个占位值，仅用于显示。
+        versionName = (project.findProperty("xpVersionName") ?: "0.0.0-local").toString()
+    }
+    signingConfigs {
+        debug {
+            storeFile file('debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+        // release 签名密钥不入库：CI 从 GitHub Secrets 解出 keystore 与口令，再经 -P 传进来；
+        // 本地则从 keystore/signing.properties 读同一份密钥（该文件也在 .gitignore 里）。
+        //
+        // 两边必须用同一套密钥：否则本地构建的包与正式版签名不同，互相覆盖安装会被系统
+        // 拒绝（2024-01-20 实际发生：本地 debug 签名装不上 release 签名的 v0.8.0），
+        // 而卸载重装会清掉登录态与蓝牙标定。
+        def localSigning = new Properties()
+        def localSigningFile = rootProject.file('keystore/signing.properties')
+        if (localSigningFile.exists()) {
+            localSigningFile.withInputStream { localSigning.load(it) }
+            // -P 传进来的优先（CI），其次本地文件
+            localSigning.each { k, v ->
+                if (!project.hasProperty(k)) { project.ext.set(k, v) }
+            }
+        }
+        if (project.hasProperty("xpReleaseStoreFile")) {
+            release {
+                // 本地属性里写的是相对 android/ 的路径；CI 传的是绝对路径，两者都成立。
+                def storePath = project.property("xpReleaseStoreFile").toString()
+                storeFile new File(storePath).isAbsolute() ? new File(storePath) : rootProject.file(storePath)
+                storePassword project.property("xpReleaseStorePassword").toString()
+                keyAlias project.property("xpReleaseKeyAlias").toString()
+                keyPassword project.property("xpReleaseKeyPassword").toString()
+            }
+        }
+    }
+    // 分架构出包 + 一个 universal 包：前者给真机省流量，后者兜住架构不在列表里的机器。
+    splits {
+        abi {
+            enable true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a'
+            universalApk true
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            // 缺少 release 密钥时保留 debug 签名只为了让工程能配置通过；真正执行 release 任务前
+            // 由下面的 taskGraph 检查直接报错，不会产出 debug 签名的 release 包。
+            signingConfig project.hasProperty("xpReleaseStoreFile") ? signingConfigs.release : signingConfigs.debug
+            minifyEnabled enableProguardInReleaseBuilds
+            shrinkResources enableProguardInReleaseBuilds
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+// release 包不允许回退到 debug 密钥：debug.keystore 与其口令是公开的，任何人都能构建出一个
+// 可以覆盖安装到 release 包之上的 APK。缺少签名配置时必须让构建失败，而不是静默产出
+// 一个签名不同的包。本地请在 android/keystore/signing.properties 里配置，CI 通过 -P 传入。
+gradle.taskGraph.whenReady { graph ->
+    def releaseRequested = graph.allTasks.any { task ->
+        task.path == ":app:assembleRelease" || task.path == ":app:bundleRelease" || task.path == ":app:packageRelease"
+    }
+    if (releaseRequested && !project.hasProperty("xpReleaseStoreFile")) {
+        throw new GradleException(
+            "缺少 release 签名配置：请提供 keystore/signing.properties 中的 xpReleaseStoreFile 等四项，" +
+            "或通过 -PxpReleaseStoreFile=... 传入。release 构建不会回退到 debug 签名。")
+    }
+}
+}
+
+dependencies {
+    // The version of react-native is set by the React Native Gradle Plugin
+    implementation("com.facebook.react:react-android")
+
+    if (hermesEnabled.toBoolean()) {
+        implementation("com.facebook.react:hermes-android")
+    } else {
+        implementation jscFlavor
+    }
+
+    // 远程查看的实时画面是 RTMP（rtmp://live.xiaopeng.com/...，见 docs/research
+    // xpeng-app-teardown.md §5.7）：Media3 ExoPlayer 负责解码，rtmp 数据源把 RTMP
+    // 拉进来。不引 react-native-video：只播一路 RTMP，原生 ViewManager 约 60 行，
+    // 比整库省约 10MB 包体。
+    implementation("androidx.media3:media3-exoplayer:1.5.1")
+    implementation("androidx.media3:media3-datasource-rtmp:1.5.1")
+    implementation("androidx.media3:media3-ui:1.5.1")
+
+    // 链路占位判定（BleLinks）是不依赖 Android 的纯逻辑，放 JVM 单测里跑，
+    // 不必为它拉起模拟器与虚拟 BLE 外设。
+    testImplementation("junit:junit:4.13.2")
+}

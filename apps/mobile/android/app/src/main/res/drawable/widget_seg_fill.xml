@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  能耗条填充层（常规）：16 段全亮，由 ProgressBar 按电量裁剪。
+
+  16 段硬朗矩形能耗刻度：每段 8×6dp、间距 2dp、共 160dp 宽。第 i 段起点固定在
+  i×10dp，所以外层 ProgressBar 以 max=16 按 1/16 裁剪时，裁剪边界正好落在段间隙上，
+  不会切出半截刻度——这就是用 ProgressBar + clip 而不用 16 个独立 View 的原因
+  （RemoteViews 里逐个 setBackgroundColor 要 16 次跨进程调用）。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="160dp"
+    android:height="6dp"
+    android:viewportWidth="160"
+    android:viewportHeight="6">
+    <path
+        android:fillColor="@color/widget_track_fill"
+        android:pathData="M0 0 H8 V6 H0 Z M10 0 H18 V6 H10 Z M20 0 H28 V6 H20 Z M30 0 H38 V6 H30 Z M40 0 H48 V6 H40 Z M50 0 H58 V6 H50 Z M60 0 H68 V6 H60 Z M70 0 H78 V6 H70 Z M80 0 H88 V6 H80 Z M90 0 H98 V6 H90 Z M100 0 H108 V6 H100 Z M110 0 H118 V6 H110 Z M120 0 H128 V6 H120 Z M130 0 H138 V6 H130 Z M140 0 H148 V6 H140 Z M150 0 H158 V6 H150 Z" />
+</vector>

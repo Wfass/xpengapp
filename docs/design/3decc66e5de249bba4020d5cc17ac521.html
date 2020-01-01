@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>XPENG C1 // ANDROID 桌面组件 · 明色版</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e5e2db",
+            "on-primary-fixed-variant": "#474746",
+            "tertiary-fixed-dim": "#c1cd88",
+            "on-surface-variant": "#444748",
+            "on-secondary": "#ffffff",
+            "primary-fixed-dim": "#c8c6c5",
+            "surface-container-high": "#ebe8e1",
+            "primary-container": "#1c1b1b",
+            "on-primary-container": "#858383",
+            "surface-bright": "#fcf9f2",
+            "secondary": "#ab2f00",
+            "on-tertiary-fixed": "#181e00",
+            "on-error-container": "#93000a",
+            "on-primary": "#ffffff",
+            "on-background": "#1c1c18",
+            "inverse-surface": "#31312c",
+            "inverse-primary": "#c8c6c5",
+            "error-container": "#ffdad6",
+            "secondary-fixed-dim": "#ffb59f",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f7f3ec",
+            "outline-variant": "#c4c7c7",
+            "tertiary-container": "#181e00",
+            "background": "#fcf9f2",
+            "inverse-on-surface": "#f4f0e9",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#7e894c",
+            "surface-container": "#f1eee6",
+            "on-secondary-container": "#fffbff",
+            "surface-tint": "#5f5e5e",
+            "secondary-fixed": "#ffdbd1",
+            "on-tertiary-fixed-variant": "#414b14",
+            "secondary-container": "#d63d00",
+            "on-surface": "#1c1c18",
+            "on-secondary-fixed": "#3a0a00",
+            "error": "#ba1a1a",
+            "surface-dim": "#dddad3",
+            "surface-variant": "#e5e2db",
+            "primary": "#000000",
+            "on-secondary-fixed-variant": "#862300",
+            "tertiary-fixed": "#dde9a2",
+            "tertiary": "#000000",
+            "primary-fixed": "#e5e2e1",
+            "surface": "#fcf9f2",
+            "on-primary-fixed": "#1c1b1b",
+            "outline": "#747878"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "label-lg": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "body-sm": ["Inter"],
+            "body-lg": ["Inter"],
+            "title-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #E7E4DD;
+      color: #171717;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      user-select: none;
+    }
+    .c1-widget-card {
+      background-color: #F2F0EA;
+      border-radius: 22px;
+      border: 1px solid #C4C0B8;
+    }
+    .c1-keycap {
+      background-color: #E7E4DD;
+      border-radius: 10px;
+      border: 1px solid #C4C0B8;
+      border-bottom: 2px solid #171717;
+      color: #171717;
+      transition: transform 75ms ease;
+    }
+    .c1-keycap:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+    .c1-keycap-orange {
+      background-color: #D63D00;
+      border-radius: 10px;
+      border: 1px solid #171717;
+      border-bottom: 2px solid #171717;
+      color: #FFFFFF;
+      transition: transform 75ms ease;
+    }
+    .c1-keycap-orange:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+    .c1-keycap-danger {
+      background-color: #B8291E;
+      border-radius: 10px;
+      border: 1px solid #171717;
+      border-bottom: 2px solid #171717;
+      color: #FFFFFF;
+      transition: transform 75ms ease;
+    }
+    .c1-keycap-danger:active {
+      transform: translateY(1px);
+      border-bottom-width: 1px;
+    }
+    .c1-refresh-btn {
+      background-color: #E7E4DD;
+      border: 1px solid #C4C0B8;
+      border-radius: 8px;
+      color: #171717;
+    }
+    .c1-refresh-btn:active {
+      background-color: #E1DDD5;
+      transform: translateY(1px);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex justify-center py-6 px-4">
+<main class="w-full max-w-[390px] flex flex-col gap-6">
+<!-- 顶部极简标题眉栏 -->
+<header class="flex items-center justify-between border-b border-[#C4C0B8] pb-2.5">
+<div class="font-label-md text-label-md tracking-wider text-[#171717] font-semibold">
+        XPENG C1 // ANDROID 桌面组件 · 明色版
+      </div>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-[#6F7A3E]"></span>
+<span class="font-label-sm text-label-sm text-[#55524C]">390PX</span>
+</div>
+</header>
+<!-- 1. 01｜2×4 完整车控仪表板（320×160dp · 主力组件） -->
+<section class="flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<h2 class="font-label-md text-label-md text-[#171717] font-semibold tracking-wide">
+          01｜2×4 完整车控仪表板（320×160dp · 主力组件）
+        </h2>
+</div>
+<!-- 状态 A（安全已锁止 + 空调开启） -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-[#55524C]">STATE A · 安全已锁止 + 空调开启</span>
+<div class="c1-widget-card w-full max-w-[320px] h-[160px] p-3 flex flex-col justify-between" style="border-color: #7A7770;"><div class="flex items-start justify-between gap-2"><div class="flex flex-col gap-1.5 min-w-0 flex-1"><div class="flex items-baseline gap-2"><span class="text-[26px] font-bold text-[#171717] tabular-nums leading-none" style="font-family: 'Space Grotesk', sans-serif;">412 <span class="text-[12px] font-medium text-[#55524C]" style="font-family: 'JetBrains Mono', monospace;">km</span></span><span class="text-[13px] font-semibold text-[#171717] tabular-nums" style="font-family: 'JetBrains Mono', monospace;">78%</span></div><div class="grid grid-cols-16 gap-[2px] w-full max-w-[196px]" style="grid-template-columns: repeat(16, minmax(0, 1fr));"><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#C4C0B8]"></span><span class="h-1.5 bg-[#C4C0B8]"></span><span class="h-1.5 bg-[#C4C0B8]"></span><span class="h-1.5 bg-[#C4C0B8]"></span></div><div class="flex items-center gap-2 flex-nowrap min-w-0"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#DEE3CE] text-[#4E5828] font-label-sm text-label-sm font-medium whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#6F7A3E]"></span>已锁止</span><span class="font-body-sm text-body-sm text-[#55524C] leading-tight truncate">空调 22°C · 车内 24°C</span></div></div><div class="flex flex-col items-end gap-0.5 shrink-0"><div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#6F7A3E]" title="在线"></span><span class="material-symbols-outlined text-[12px] text-[#6F7A3E]" title="蓝牙">bluetooth</span><span class="font-label-sm text-label-sm text-[#55524C] tabular-nums">14:32</span></div><button aria-label="刷新" class="w-12 h-12 -mr-2 -my-1 flex items-center justify-center rounded-lg text-[#171717]" type="button"><span class="material-symbols-outlined text-[20px] text-[#171717]">refresh</span></button></div></div><div class="grid grid-cols-4 gap-[6px]"><button class="c1-keycap relative flex flex-col items-center justify-center gap-1 h-[50px]" type="button"><span class="w-1.5 h-1.5 rounded-full bg-[#6F7A3E] absolute top-1.5 right-1.5"></span><span class="material-symbols-outlined text-[18px] text-[#171717]">lock</span><span class="text-[12px] font-medium text-[#171717] leading-none">中控锁</span></button><button class="c1-keycap-orange flex flex-col items-center justify-center gap-1 h-[50px]" type="button"><span class="material-symbols-outlined text-[18px] text-[#FFFFFF]">ac_unit</span><span class="text-[12px] font-medium text-[#FFFFFF] leading-none">空调</span></button><button class="c1-keycap flex flex-col items-center justify-center gap-1 h-[50px]" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">luggage</span><span class="text-[12px] font-medium text-[#171717] leading-none">尾门</span></button><button class="c1-keycap flex flex-col items-center justify-center gap-1 h-[50px]" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">bolt</span><span class="text-[12px] font-medium text-[#171717] leading-none">闪灯</span></button></div></div>
+</div>
+<!-- 状态 B（高风险「已解锁」红警示 + 点击执行反馈态） -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-[#55524C]">STATE B · 高风险「已解锁」红警示 + 点击执行反馈</span>
+<div class="c1-widget-card w-full max-w-[320px] h-[160px] p-3 flex flex-col justify-between" style="border-color: #7A7770;"><div class="flex items-start justify-between gap-2"><div class="flex flex-col gap-1.5 min-w-0 flex-1"><div class="flex items-baseline gap-2"><span class="text-[26px] font-bold text-[#171717] tabular-nums leading-none" style="font-family: 'Space Grotesk', sans-serif;">412 <span class="text-[12px] font-medium text-[#55524C]" style="font-family: 'JetBrains Mono', monospace;">km</span></span><span class="text-[13px] font-semibold text-[#171717] tabular-nums" style="font-family: 'JetBrains Mono', monospace;">78%</span></div><div class="grid grid-cols-16 gap-[2px] w-full max-w-[196px]" style="grid-template-columns: repeat(16, minmax(0, 1fr));"><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#171717]"></span><span class="h-1.5 bg-[#C4C0B8]"></span><span class="h-1.5 bg-[#C4C0B8]"></span><span class="h-1.5 bg-[#C4C0B8]"></span><span class="h-1.5 bg-[#C4C0B8]"></span></div><div class="flex items-center gap-2 flex-nowrap min-w-0"><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-[#B8291E] text-[#FFFFFF] font-label-sm text-label-sm font-medium whitespace-nowrap shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-[#FFFFFF]"></span>已解锁</span><div class="flex items-center gap-1.5 font-body-sm text-body-sm text-[#AB2E00] font-medium leading-tight truncate"><span class="w-1.5 h-1.5 rounded-full bg-[#AB2E00] shrink-0"></span><span class="truncate">正在锁车…</span></div></div></div><div class="flex flex-col items-end gap-0.5 shrink-0"><div class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-[#6F7A3E]" title="在线"></span><span class="material-symbols-outlined text-[12px] text-[#6F7A3E]" title="蓝牙">bluetooth</span><span class="font-label-sm text-label-sm text-[#55524C] tabular-nums">14:32</span></div><button aria-label="刷新" class="w-12 h-12 -mr-2 -my-1 flex items-center justify-center rounded-lg text-[#171717]" type="button"><span class="material-symbols-outlined text-[20px] text-[#171717]">refresh</span></button></div></div><div class="grid grid-cols-4 gap-[6px]"><button aria-busy="true" class="flex flex-col items-center justify-center gap-1 rounded-[10px] border border-[#171717] border-b-2 text-[#FFFFFF] cursor-not-allowed h-[50px]" disabled="" style="background-color: #9E443B;" type="button"><span class="material-symbols-outlined text-[18px] text-[#FFFFFF]">lock</span><span class="text-[12px] font-medium text-[#FFFFFF] leading-none">锁车中…</span></button><button class="c1-keycap flex flex-col items-center justify-center gap-1 h-[50px]" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">ac_unit</span><span class="text-[12px] font-medium text-[#171717] leading-none">空调</span></button><button class="c1-keycap flex flex-col items-center justify-center gap-1 h-[50px]" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">luggage</span><span class="text-[12px] font-medium text-[#171717] leading-none">尾门</span></button><button class="c1-keycap flex flex-col items-center justify-center gap-1 h-[50px]" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">bolt</span><span class="text-[12px] font-medium text-[#171717] leading-none">闪灯</span></button></div></div>
+</div>
+</section>
+<!-- 2. 02｜1×4 横向快捷控制条（320×68dp · 紧凑单行） -->
+<section class="flex flex-col gap-2">
+<h2 class="font-label-md text-label-md text-[#171717] font-semibold tracking-wide">
+        02｜1×4 横向快捷控制条（320×68dp · 紧凑单行）
+      </h2>
+<div class="c1-widget-card w-full max-w-[320px] h-[68px] p-2 flex items-center" style="border-radius: 16px; border-color: #7A7770;"><div class="grid grid-cols-4 gap-[6px] w-full"><button class="c1-keycap relative h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="w-1.5 h-1.5 rounded-full bg-[#6F7A3E] absolute top-1.5 right-1.5"></span><span class="material-symbols-outlined text-[18px] text-[#171717]">lock</span><span class="text-[12px] font-medium text-[#171717] leading-none">中控锁</span></button><button class="c1-keycap-orange h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#FFFFFF]">ac_unit</span><span class="text-[12px] font-medium text-[#FFFFFF] leading-none">空调</span></button><button class="c1-keycap h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">luggage</span><span class="text-[12px] font-medium text-[#171717] leading-none">尾门</span></button><button class="c1-keycap h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">bolt</span><span class="text-[12px] font-medium text-[#171717] leading-none">闪灯</span></button></div></div>
+</section>
+<!-- 3. 03｜2×2 四宫格车控面板（156×156dp · 左右并排双态对照） -->
+<section class="flex flex-col gap-2 pb-4">
+<h2 class="font-label-md text-label-md text-[#171717] font-semibold tracking-wide">
+        03｜2×2 四宫格车控面板（156×156dp · 左右并排双态对照）
+      </h2>
+<div class="grid grid-cols-2 gap-3">
+<!-- 左卡（安全已锁止态） -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-[#55524C]">安全已锁止态</span>
+<div class="c1-widget-card w-[156px] h-[156px] p-2.5 flex flex-col justify-between relative" style="border-color: #7A7770;"><div class="flex items-center justify-between gap-1 px-0.5 h-[22px] pr-6"><div class="flex items-center gap-1 min-w-0"><span class="w-1.5 h-1.5 rounded-full bg-[#6F7A3E] shrink-0"></span><span class="font-label-sm text-[10px] text-[#171717] tabular-nums font-medium truncate">78% · 412km</span></div><button aria-label="刷新" class="absolute top-0 right-0 w-12 h-12 flex items-start justify-end pt-2 pr-2.5 text-[#171717]" type="button"><span class="material-symbols-outlined text-[15px]">refresh</span></button></div><div class="grid grid-cols-2 gap-[6px]"><button class="c1-keycap relative h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="w-1.5 h-1.5 rounded-full bg-[#6F7A3E] absolute top-1.5 right-1.5"></span><span class="material-symbols-outlined text-[18px] text-[#171717]">lock</span><span class="text-[12px] font-medium text-[#171717] leading-none">中控锁</span></button><button class="c1-keycap-orange h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#FFFFFF]">ac_unit</span><span class="text-[12px] font-medium text-[#FFFFFF] leading-none">空调</span></button><button class="c1-keycap h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">luggage</span><span class="text-[12px] font-medium text-[#171717] leading-none">尾门</span></button><button class="c1-keycap h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">bolt</span><span class="text-[12px] font-medium text-[#171717] leading-none">闪灯</span></button></div></div>
+</div>
+<!-- 右卡（高风险「已解锁」红警示态） -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-[#55524C]">高风险「已解锁」态</span>
+<div class="c1-widget-card w-[156px] h-[156px] p-2.5 flex flex-col justify-between relative" style="border-color: #7A7770;"><div class="flex items-center justify-between gap-1 px-0.5 h-[22px] pr-6"><div class="flex items-center gap-1 whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full bg-[#B8291E] shrink-0"></span><span class="font-label-sm text-[10px] tracking-tight text-[#171717] tabular-nums font-medium">78%·412km</span><span class="font-label-sm text-[10px] tracking-tight text-[#B8291E] font-semibold shrink-0">已解锁</span></div><button aria-label="刷新" class="absolute top-0 right-0 w-12 h-12 flex items-start justify-end pt-2 pr-2.5 text-[#171717]" type="button"><span class="material-symbols-outlined text-[15px]">refresh</span></button></div><div class="grid grid-cols-2 gap-[6px]"><button class="c1-keycap-danger h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#FFFFFF]">lock_open</span><span class="text-[12px] font-medium text-[#FFFFFF] leading-none">已解锁</span></button><button class="c1-keycap h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">ac_unit</span><span class="text-[12px] font-medium text-[#171717] leading-none">空调</span></button><button class="c1-keycap h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">luggage</span><span class="text-[12px] font-medium text-[#171717] leading-none">尾门</span></button><button class="c1-keycap h-[50px] flex flex-col items-center justify-center gap-0.5" type="button"><span class="material-symbols-outlined text-[18px] text-[#171717]">bolt</span><span class="text-[12px] font-medium text-[#171717] leading-none">闪灯</span></button></div></div>
+</div>
+</div>
+</section>
+</main>
+</body></html>

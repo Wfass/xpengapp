@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>小鹏友 · 空调与温控</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "on-secondary-container": "#fffbff",
+            "on-error": "#ffffff",
+            "secondary-container": "#d63d00",
+            "surface-container-highest": "#e5e2db",
+            "primary-container": "#1c1b1b",
+            "surface-container-low": "#f7f3ec",
+            "on-primary-fixed-variant": "#474746",
+            "on-tertiary-fixed-variant": "#414b14",
+            "outline-variant": "#c4c7c7",
+            "primary": "#000000",
+            "on-secondary-fixed-variant": "#862300",
+            "tertiary-fixed-dim": "#c1cd88",
+            "secondary-fixed-dim": "#ffb59f",
+            "surface-variant": "#e5e2db",
+            "background": "#fcf9f2",
+            "on-background": "#1c1c18",
+            "surface-tint": "#5f5e5e",
+            "secondary-fixed": "#ffdbd1",
+            "error-container": "#ffdad6",
+            "secondary": "#ab2f00",
+            "tertiary-container": "#181e00",
+            "inverse-on-surface": "#f4f0e9",
+            "tertiary": "#000000",
+            "inverse-primary": "#c8c6c5",
+            "on-primary-container": "#858383",
+            "on-tertiary-container": "#7e894c",
+            "on-surface": "#1c1c18",
+            "on-secondary-fixed": "#3a0a00",
+            "tertiary-fixed": "#dde9a2",
+            "primary-fixed": "#e5e2e1",
+            "surface-container-lowest": "#ffffff",
+            "surface": "#fcf9f2",
+            "on-error-container": "#93000a",
+            "on-primary-fixed": "#1c1b1b",
+            "surface-container-high": "#ebe8e1",
+            "surface-dim": "#dddad3",
+            "on-tertiary-fixed": "#181e00",
+            "on-secondary": "#ffffff",
+            "surface-container": "#f1eee6",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fcf9f2",
+            "on-surface-variant": "#444748",
+            "outline": "#747878",
+            "inverse-surface": "#31312c",
+            "primary-fixed-dim": "#c8c6c5",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "label-lg": ["JetBrains Mono"],
+            "title-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "label-md": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-lg": ["Space Grotesk"]
+          },
+          "fontSize": {
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .keycap-press {
+      transition: transform 75ms ease, border-bottom-width 75ms ease;
+    }
+    .keycap-press:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-dim flex items-center justify-center min-h-screen p-0 sm:p-4 font-body-md text-on-surface antialiased">
+<!-- 390x844 Mobile Viewport Frame -->
+<div class="relative w-[390px] h-[844px] bg-surface-container-highest overflow-hidden flex flex-col border border-outline-variant">
+<!-- Top ~25%: Dimmed First-Screen Warm Aluminum Car Control Background -->
+<div class="relative h-[216px] w-full bg-surface-container-highest flex flex-col justify-between overflow-hidden select-none"><div class="absolute inset-0 pointer-events-none" style="background-color: rgba(23,23,23,0.45);"></div></div>
+<!-- Bottom ~75%: Warm Anodized Aluminum Hardware Bottom Sheet -->
+<section class="relative flex-1 w-full bg-surface-container-highest border-t-2 border-primary-container rounded-t-lg flex flex-col justify-between">
+<!-- Centered Metallic Handle Bar -->
+<div class="w-full flex justify-center pt-2.5 pb-1">
+<div class="w-10 h-1 bg-outline rounded-full"></div>
+</div>
+<!-- 1. Sheet Top Header -->
+<div class="flex items-center justify-between px-4 py-3 border-b border-outline-variant">
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight">空调与温控</h1>
+<button aria-label="关闭" class="flex items-center justify-center bg-surface-container-low border border-primary-container border-b-[3px] rounded keycap-press text-on-surface w-11 h-11" type="button">
+<span class="material-symbols-outlined text-on-surface" data-icon="close">close</span>
+</button>
+</div>
+<!-- Main Sheet Content -->
+<div class="flex-1 px-4 py-4 flex flex-col justify-between gap-4">
+<!-- 2. AC Master Switch & Live Readout Bar -->
+<div class="bg-surface-dim border border-outline-variant rounded-lg px-3.5 py-3 flex items-center justify-between">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">实时舱内遥测</span>
+<p class="font-label-md text-label-md text-on-surface tabular-nums font-medium">
+              车内实测 24°C · 风量 3 档 · AUTO
+            </p>
+</div>
+<!-- Hardware Toggle Switch -->
+<div class="flex items-center gap-2.5">
+<span class="font-label-sm text-label-sm text-on-surface font-medium whitespace-nowrap" id="ac-power-label">空调开关</span>
+<button aria-checked="true" class="relative w-12 h-7 bg-secondary-container border border-primary-container rounded-lg p-0.5 transition-colors duration-150 flex items-center justify-end shrink-0" id="ac-toggle-btn" role="switch" type="button">
+<span class="w-5 h-5 bg-surface-container-low border border-primary-container rounded transition-transform duration-150" id="ac-toggle-knob"></span>
+</button>
+</div>
+</div>
+<!-- 3. Precision Target Temperature Console -->
+<div class="bg-surface-container border border-outline-variant rounded-lg p-4 flex flex-col items-center gap-4">
+<div class="w-full flex items-center justify-between px-2">
+<!-- Minus Keycap -->
+<button aria-label="降低温度" class="w-12 h-12 rounded-full bg-primary-container text-on-primary border border-primary flex items-center justify-center active:translate-y-[2px] transition-transform duration-75" id="temp-minus-btn" type="button">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+<!-- Center Target Temperature Readout -->
+<div class="flex flex-col items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">目标温度</span>
+<div class="font-label-lg text-headline-lg font-bold text-on-surface tabular-nums tracking-tight" id="target-temp-display">
+                22°C
+              </div>
+</div>
+<!-- Plus Keycap -->
+<button aria-label="升高温度" class="w-12 h-12 rounded-full bg-primary-container text-on-primary border border-primary flex items-center justify-center active:translate-y-[2px] transition-transform duration-75" id="temp-plus-btn" type="button">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+<!-- Precision 16°C - 30°C Scale Ruler (15 ticks) -->
+<div class="w-full flex flex-col gap-2 pt-1">
+<div class="w-full flex items-end justify-between h-6 px-1 border-b border-outline-variant pb-1.5" id="temp-ruler">
+<!-- Ticks rendered by JS for exact 15-step precision -->
+</div>
+<div class="w-full flex justify-between items-center font-label-sm text-label-sm text-on-surface-variant tabular-nums">
+<span>16°C</span>
+<span>手动调温 16°C–30°C · 步进 1°C</span>
+<span>30°C</span>
+</div>
+</div>
+</div>
+<!-- 4. One-Tap Scenario Hardware Keycaps -->
+<div class="flex flex-col gap-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">一键情景（预设直达 · 含 32°C 强效档）</span>
+<div class="grid grid-cols-3 gap-2.5">
+<button class="preset-keycap bg-surface-container-low border border-primary-container border-b-[3px] rounded-lg py-3 px-2 flex flex-col items-center justify-center gap-1 keycap-press" data-preset="极速降温" data-temp="18" type="button">
+<span class="font-title-md text-title-md text-on-surface">极速降温</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">18°C</span>
+</button>
+<button class="preset-keycap bg-surface-container-low border border-primary-container border-b-[3px] rounded-lg py-3 px-2 flex flex-col items-center justify-center gap-1 keycap-press" data-preset="极速升温" data-temp="32" type="button">
+<span class="font-title-md text-title-md text-on-surface">极速升温</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">32°C</span>
+</button>
+<button class="preset-keycap bg-surface-container-low border border-primary-container border-b-[3px] rounded-lg py-3 px-2 flex flex-col items-center justify-center gap-1 keycap-press" data-preset="高温抑菌" data-temp="32" type="button">
+<span class="font-title-md text-title-md text-on-surface">高温抑菌</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">32°C</span>
+</button>
+</div>
+</div>
+</div>
+<!-- 5. Bottom Lightweight Execution Feedback Status Bar -->
+<footer class="px-4 py-3 border-t border-outline-variant bg-surface-container flex items-center justify-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container" id="sync-dot"></span>
+<span class="font-label-md text-label-md text-on-surface-variant tabular-nums" id="sync-status-text">指令反馈：空调运行中 · 目标 22°C</span>
+</footer>
+</section>
+</div>
+<script>
+    (function () {
+      const MIN_TEMP = 16;
+      const MAX_TEMP = 30;
+      let currentTemp = 22;
+      let acEnabled = true;
+
+      const tempDisplay = document.getElementById('target-temp-display');
+      const rulerEl = document.getElementById('temp-ruler');
+      const minusBtn = document.getElementById('temp-minus-btn');
+      const plusBtn = document.getElementById('temp-plus-btn');
+      const syncText = document.getElementById('sync-status-text');
+      const syncDot = document.getElementById('sync-dot');
+      const toggleBtn = document.getElementById('ac-toggle-btn');
+      const presetBtns = document.querySelectorAll('.preset-keycap');
+
+      function renderRuler() {
+        rulerEl.innerHTML = '';
+        for (let t = MIN_TEMP; t <= MAX_TEMP; t++) {
+          const tick = document.createElement('div');
+          const isCurrent = t === currentTemp;
+          if (isCurrent) {
+            tick.className = 'w-1 h-4 bg-secondary-container transition-all duration-150';
+          } else if (t % 2 === 0) {
+            tick.className = 'w-px h-2.5 bg-on-surface-variant';
+          } else {
+            tick.className = 'w-px h-1.5 bg-outline-variant';
+          }
+          rulerEl.appendChild(tick);
+        }
+      }
+
+      function updateTemp(newTemp, customLabel) {
+        currentTemp = Math.max(MIN_TEMP, Math.min(MAX_TEMP, newTemp));
+        tempDisplay.textContent = currentTemp + '°C';
+        renderRuler();
+        if (acEnabled) {
+          syncText.textContent = customLabel || ('当前已同步至车机 · 目标 ' + currentTemp + '°C');
+        }
+      }
+
+      minusBtn.addEventListener('click', function () {
+        clearPresetActive();
+        updateTemp(currentTemp - 1);
+      });
+
+      plusBtn.addEventListener('click', function () {
+        clearPresetActive();
+        updateTemp(currentTemp + 1);
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        acEnabled = !acEnabled;
+        toggleBtn.setAttribute('aria-checked', String(acEnabled));
+        if (acEnabled) {
+          toggleBtn.classList.remove('bg-surface-container-highest', 'justify-start');
+          toggleBtn.classList.add('bg-secondary-container', 'justify-end');
+          syncDot.classList.remove('bg-outline');
+          syncDot.classList.add('bg-secondary-container');
+          syncText.textContent = '当前已同步至车机 · 目标 ' + currentTemp + '°C';
+        } else {
+          toggleBtn.classList.remove('bg-secondary-container', 'justify-end');
+          toggleBtn.classList.add('bg-surface-container-highest', 'justify-start');
+          syncDot.classList.remove('bg-secondary-container');
+          syncDot.classList.add('bg-outline');
+          syncText.textContent = '空调已关闭 · 待机状态';
+        }
+      });
+
+      function clearPresetActive() {
+        presetBtns.forEach(function (btn) {
+          btn.classList.remove('bg-secondary-container', 'text-on-secondary-container');
+          btn.classList.add('bg-surface-container-low');
+          const spans = btn.querySelectorAll('span');
+          spans[0].classList.remove('text-on-secondary-container');
+          spans[0].classList.add('text-on-surface');
+          spans[1].classList.remove('text-on-secondary-container');
+          spans[1].classList.add('text-on-surface-variant');
+        });
+      }
+
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          clearPresetActive();
+          btn.classList.remove('bg-surface-container-low');
+          btn.classList.add('bg-secondary-container');
+          const spans = btn.querySelectorAll('span');
+          spans[0].classList.remove('text-on-surface');
+          spans[0].classList.add('text-on-secondary-container');
+          spans[1].classList.remove('text-on-surface-variant');
+          spans[1].classList.add('text-on-secondary-container');
+
+          const target = parseInt(btn.getAttribute('data-temp'), 10);
+          const name = btn.getAttribute('data-preset');
+          updateTemp(target, '已启动「' + name + '」 · 目标 ' + target + '°C');
+        });
+      });
+
+      renderRuler();
+    })();
+  </script>
+</body></html>

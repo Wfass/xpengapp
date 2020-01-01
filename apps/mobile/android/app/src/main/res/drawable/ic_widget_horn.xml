@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  campaign · 鸣笛
+
+  24dp 视口、单色填充 @color/widget_ink（亮暗各一套值）；强调/警示键帽上的白色或
+  深色前景由 WidgetKeycap 在运行时用 setColorFilter 覆盖，不另存多份图标。
+
+  路径取自应用内 Material Symbols 字体子集的字形轮廓（fontTools 导出，y 轴翻转），
+  与主 App 的图标字形逐像素一致。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_ink"
+        android:pathData="M18 13V11H22V13ZM19.2 20 16 17.6 17.2 16 20.4 18.4ZM17.2 8 16 6.4 19.2 4 20.4 5.6ZM5 19V15H4Q3.18 15 2.59 14.41Q2 13.82 2 13V11Q2 10.17 2.59 9.59Q3.18 9 4 9H8L13 6V18L8 15H7V19ZM11 14.45V9.55L8.55 11H4Q4 11 4 11Q4 11 4 11V13Q4 13 4 13Q4 13 4 13H8.55ZM14 15.35V8.65Q14.68 9.25 15.09 10.11Q15.5 10.97 15.5 12Q15.5 13.02 15.09 13.89Q14.68 14.75 14 15.35ZM7.5 12Q7.5 12 7.5 12Q7.5 12 7.5 12Q7.5 12 7.5 12Q7.5 12 7.5 12Z" />
+</vector>

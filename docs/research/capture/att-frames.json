@@ -1,0 +1,371 @@
+{
+ "note": "P7 GATT write(0x000c)/notify(0x000f) 事件序列,由 btsnoop 解码得到;已按仓库脱敏规则处理。att_handle 12=写、15=通知。",
+ "events": [
+  {
+   "att_handle": 12,
+   "hex": "0c00ffff0328"
+  },
+  {
+   "att_handle": 15,
+   "hex": "0f00ffff0328"
+  },
+  {
+   "att_handle": 15,
+   "hex": "080f000a"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ef01043658dd8e"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ad29899e"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ef0110a415e2f3d12742833f74618fd8cabe87"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003050100"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0006010100020150"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed911500b516daa83f01030000006d010000000000000100"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed92150000010000004075ee400e118010800f800d800180"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9315028009804000247b34456752a37fb9d786ff186d33"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed94152fa28f905b1e64fda1c37fe9e542c46c486eafcdcc"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9515f5c0ecd763e4a2367919862cd16965af803a0a6af1"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9615ca22ba112264c74000cb46eeb8df51fc33ce4a7657"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9715e80bcff3beb547379c8e9ec4170e6bca00ddb9a625"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed981546819feee959ca19b81556c937659d1693f7dd41ce"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed991406ada4d2c5230ede81d0084141435169513d3d01"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ec110f0008xxxxxxxx00xxxxxxxxxxxxxxxx"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003060102"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed911500b56a38c4b202030000006f010000000000000100"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed92150000010000004075ee400e118010800f800d800180"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9315028009804000f0eb32a553ae45be08d2e212552561"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9415752e0e8dc746439b83778f37b03627b82e73f07c70"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed95152339852f872310a2b8555361e0e1540f459c78fee2"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed96157aa0bab922e16c40009fdee231bad453a3b5913bb7"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed97155575f83dd4da6714b9bf958bace49fb0adecf5ba0f"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9815a32f96859d3530f3d759fb1337258650c0b0a9b032"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed99143814c3abb69e9d3e494d084141435169513d3d02"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010101"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed911500b5d5c2a7a5030300000071010000000000000100"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed92150000010000004075ee400e118010800f800d800180"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9315028009804000ce8b7b8f24017cba3d6f903e239cb1"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9415513b0e3595e40650ff5501763db47c7f83143a2ec8"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed951505033cd314ad4d0ca0e483c53adbcc514e196997c5"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9615d98d7ec5f1d2984000fd5a14e04c32f8bfb9cf7bba"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9715bdf6d18cbf4333d54cdba458b4310298f2ba8cabf4"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed98154a00e453653e888647f5262f80196ca4b768083520"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed99144dd7bf26194cb7379370084141435169513d3d01"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010100"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ec110f0008xxxxxxxx00xxxxxxxxxxxxxxxx"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003060102"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed911500b581367bd2040300000073010000000000000100"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed92150000010000004075ee400e118010800f800d800180"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9315028009804000a915f189b2eda30009f841bb2321fe"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed94153652f0394ab796537c0156cd7d248a8031cd83f021"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed95150460b1c147940318ca7b7a47cb31501b97e4b38f68"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9615259d2c9f86758b4000a99f8b2780d744a533bb2137"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed971569e32b1bf3e19e063053334a9d24297002983d53a3"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed981589b2ea3f50f56b341628b70d85d28786c2c2948165"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ed9914af90b5c6d8e5279b73db084141435169513d3d02"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010101"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010100"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010101"
+  },
+  {
+   "att_handle": 12,
+   "hex": "0c00ffff0328"
+  },
+  {
+   "att_handle": 15,
+   "hex": "0f00ffff0328"
+  },
+  {
+   "att_handle": 15,
+   "hex": "080f000a"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ef01044a643751"
+  },
+  {
+   "att_handle": 15,
+   "hex": "c16888e5"
+  },
+  {
+   "att_handle": 12,
+   "hex": "ef0110fe22470c94408aa4e4bc0fa79cbb407f"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003050100"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0006010100020150"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010180"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010100"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010140"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010148"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010108"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010118"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010108"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010100"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010180"
+  },
+  {
+   "att_handle": 15,
+   "hex": "ff0003010100"
+  }
+ ],
+ "handshakes": [
+  {
+   "phone_nonce": "3658dd8e",
+   "car_nonce": "ad29899e",
+   "auth1": "a415e2f3d12742833f74618fd8cabe87"
+  },
+  {
+   "phone_nonce": "4a643751",
+   "car_nonce": "c16888e5",
+   "auth1": "fe22470c94408aa4e4bc0fa79cbb407f"
+  }
+ ],
+ "command_bodies": [
+  {
+   "fragments": [
+    "ed911500b516daa83f01030000006d010000000000000100",
+    "ed92150000010000004075ee400e118010800f800d800180",
+    "ed9315028009804000247b34456752a37fb9d786ff186d33",
+    "ed94152fa28f905b1e64fda1c37fe9e542c46c486eafcdcc",
+    "ed9515f5c0ecd763e4a2367919862cd16965af803a0a6af1",
+    "ed9615ca22ba112264c74000cb46eeb8df51fc33ce4a7657",
+    "ed9715e80bcff3beb547379c8e9ec4170e6bca00ddb9a625",
+    "ed981546819feee959ca19b81556c937659d1693f7dd41ce",
+    "ed991406ada4d2c5230ede81d0084141435169513d3d01"
+   ],
+   "body_len": 188,
+   "seq": 1,
+   "cmd": "unlock(01)",
+   "token_hex": "030000006d0100000000000001000000010000004075ee400e118010800f800d800180028009804000247b34456752a37fb9d786ff186d332fa28f905b1e64fda1c37fe9e542c46c486eafcdccf5c0ecd763e4a2367919862cd16965af803a0a6af1ca22ba112264c74000cb46eeb8df51fc33ce4a7657e80bcff3beb547379c8e9ec4170e6bca00ddb9a62546819feee959ca19b81556c937659d1693f7dd41ce06ada4d2c5230ede81d0084141435169513d3d"
+  },
+  {
+   "fragments": [
+    "ed911500b56a38c4b202030000006f010000000000000100",
+    "ed92150000010000004075ee400e118010800f800d800180",
+    "ed9315028009804000f0eb32a553ae45be08d2e212552561",
+    "ed9415752e0e8dc746439b83778f37b03627b82e73f07c70",
+    "ed95152339852f872310a2b8555361e0e1540f459c78fee2",
+    "ed96157aa0bab922e16c40009fdee231bad453a3b5913bb7",
+    "ed97155575f83dd4da6714b9bf958bace49fb0adecf5ba0f",
+    "ed9815a32f96859d3530f3d759fb1337258650c0b0a9b032",
+    "ed99143814c3abb69e9d3e494d084141435169513d3d02"
+   ],
+   "body_len": 188,
+   "seq": 2,
+   "cmd": "lock(02)",
+   "token_hex": "030000006f0100000000000001000000010000004075ee400e118010800f800d800180028009804000f0eb32a553ae45be08d2e212552561752e0e8dc746439b83778f37b03627b82e73f07c702339852f872310a2b8555361e0e1540f459c78fee27aa0bab922e16c40009fdee231bad453a3b5913bb75575f83dd4da6714b9bf958bace49fb0adecf5ba0fa32f96859d3530f3d759fb1337258650c0b0a9b0323814c3abb69e9d3e494d084141435169513d3d"
+  },
+  {
+   "fragments": [
+    "ed911500b5d5c2a7a5030300000071010000000000000100",
+    "ed92150000010000004075ee400e118010800f800d800180",
+    "ed9315028009804000ce8b7b8f24017cba3d6f903e239cb1",
+    "ed9415513b0e3595e40650ff5501763db47c7f83143a2ec8",
+    "ed951505033cd314ad4d0ca0e483c53adbcc514e196997c5",
+    "ed9615d98d7ec5f1d2984000fd5a14e04c32f8bfb9cf7bba",
+    "ed9715bdf6d18cbf4333d54cdba458b4310298f2ba8cabf4",
+    "ed98154a00e453653e888647f5262f80196ca4b768083520",
+    "ed99144dd7bf26194cb7379370084141435169513d3d01"
+   ],
+   "body_len": 188,
+   "seq": 3,
+   "cmd": "unlock(01)",
+   "token_hex": "03000000710100000000000001000000010000004075ee400e118010800f800d800180028009804000ce8b7b8f24017cba3d6f903e239cb1513b0e3595e40650ff5501763db47c7f83143a2ec805033cd314ad4d0ca0e483c53adbcc514e196997c5d98d7ec5f1d2984000fd5a14e04c32f8bfb9cf7bbabdf6d18cbf4333d54cdba458b4310298f2ba8cabf44a00e453653e888647f5262f80196ca4b7680835204dd7bf26194cb7379370084141435169513d3d"
+  },
+  {
+   "fragments": [
+    "ed911500b581367bd2040300000073010000000000000100",
+    "ed92150000010000004075ee400e118010800f800d800180",
+    "ed9315028009804000a915f189b2eda30009f841bb2321fe",
+    "ed94153652f0394ab796537c0156cd7d248a8031cd83f021",
+    "ed95150460b1c147940318ca7b7a47cb31501b97e4b38f68",
+    "ed9615259d2c9f86758b4000a99f8b2780d744a533bb2137",
+    "ed971569e32b1bf3e19e063053334a9d24297002983d53a3",
+    "ed981589b2ea3f50f56b341628b70d85d28786c2c2948165",
+    "ed9914af90b5c6d8e5279b73db084141435169513d3d02"
+   ],
+   "body_len": 188,
+   "seq": 4,
+   "cmd": "lock(02)",
+   "token_hex": "03000000730100000000000001000000010000004075ee400e118010800f800d800180028009804000a915f189b2eda30009f841bb2321fe3652f0394ab796537c0156cd7d248a8031cd83f0210460b1c147940318ca7b7a47cb31501b97e4b38f68259d2c9f86758b4000a99f8b2780d744a533bb213769e32b1bf3e19e063053334a9d24297002983d53a389b2ea3f50f56b341628b70d85d28786c2c2948165af90b5c6d8e5279b73db084141435169513d3d"
+  }
+ ]
+}

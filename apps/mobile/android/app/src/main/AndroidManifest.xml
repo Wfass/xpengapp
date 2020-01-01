@@ -1,0 +1,114 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 监听 WiFi / 移动数据切换，自动重连 MQTT（普通权限、安装即授予） -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- 应用内更新：下载完 APK 后要拉起系统安装器 -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <!-- 读当前连着的 WiFi 名需要它（普通权限、安装即授予）。少了它 connectionInfo 直接抛
+         SecurityException，被判成"读不到"——表现为名单永远不生效。 -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <!-- 定位有两个用处：Android 10 起读 WiFi 名（SSID）被系统当作位置信息，没有定位权限
+         只会拿到 `<unknown ssid>`；以及「哪些地点附近不自动解闭锁」要取一次坐标。两处都
+         只在判距动作发生那一瞬做一次性探测，App 不需要后台常驻取位置，故不申请
+         ACCESS_BACKGROUND_LOCATION。 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- 常驻蓝牙连接：退到后台后仍要保活，故用前台服务（Android 14 起必须声明类型） -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <!-- 判「哪些地点附近不解锁」要取一次坐标，而判距动作都发生在后台：前台服务必须带
+         location 类型，系统才允许在后台读位置（Android 10 起强制）。 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- 组件点击后的无界面下发：普通 startService 被系统拒绝时退到 shortService 前台服务
+         （Android 14 起前台服务必须声明类型，shortService 上限 3 分钟，够一次下发+回读）。 -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SHORT_SERVICE" />
+    <!-- 常驻 BLE 要在熄屏/Doze 下继续跑 JS 重连与重鉴权定时器；前台服务本身不阻止 CPU 挂起。 -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+      android:name=".MainApplication"
+      android:label="@string/app_name"
+      android:icon="@mipmap/ic_launcher"
+      android:roundIcon="@mipmap/ic_launcher_round"
+      android:allowBackup="false"
+      android:theme="@style/AppTheme"
+      android:usesCleartextTraffic="${usesCleartextTraffic}"
+      android:supportsRtl="true">
+      <activity
+        android:name=".MainActivity"
+        android:label="@string/app_name"
+        android:configChanges="keyboard|keyboardHidden|orientation|screenLayout|screenSize|smallestScreenSize|uiMode"
+        android:launchMode="singleTask"
+        android:windowSoftInputMode="adjustResize"
+        android:exported="true">
+        <intent-filter>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent-filter>
+      </activity>
+      <!-- 常驻 BLE：App 退到后台后由前台服务抬住进程，GATT 连接随进程存活 -->
+      <service
+        android:name=".bridge.BleKeepAliveService"
+        android:exported="false"
+        android:foregroundServiceType="connectedDevice|location" />
+      <!-- 三档桌面组件：各自的 provider 与 appwidget-provider 元数据一一对应 -->
+      <receiver
+        android:name=".widgets.WidgetQuick2x2Provider"
+        android:exported="false">
+        <intent-filter>
+          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent-filter>
+        <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/widget_quick_2x2_info" />
+      </receiver>
+      <receiver
+        android:name=".widgets.WidgetQuick1x4Provider"
+        android:exported="false">
+        <intent-filter>
+          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent-filter>
+        <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/widget_quick_1x4_info" />
+      </receiver>
+      <receiver
+        android:name=".widgets.WidgetDashboard2x4Provider"
+        android:exported="false">
+        <intent-filter>
+          <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+        </intent-filter>
+        <meta-data
+          android:name="android.appwidget.provider"
+          android:resource="@xml/widget_dashboard_2x4_info" />
+      </receiver>
+      <!-- 组件上四个按钮的点击都会发到这里，再由它起无界面 JS 任务下发指令 -->
+      <receiver
+        android:name=".widgets.WidgetActionReceiver"
+        android:exported="false" />
+      <!-- 无界面任务：App 进程不在时由它拉起 RN 运行时跑一次下发。
+           foregroundServiceType 只在退路（startForegroundService）里用到：shortService 上限
+           3 分钟，正好覆盖一次「建连 + 下发 + 回读」。 -->
+      <service
+        android:name=".widgets.headless.WidgetHeadlessService"
+        android:exported="false"
+        android:foregroundServiceType="shortService" />
+      <!-- 下载到 cacheDir/updates 的 APK 通过它授权给系统安装器读取 -->
+      <provider
+        android:name="androidx.core.content.FileProvider"
+        android:authorities="${applicationId}.updates"
+        android:exported="false"
+        android:grantUriPermissions="true">
+        <meta-data
+          android:name="android.support.FILE_PROVIDER_PATHS"
+          android:resource="@xml/updates_paths" />
+      </provider>
+    </application>
+</manifest>

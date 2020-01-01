@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  中性灰点：未知/离线。严禁误亮红灯。 6dp 尺寸由布局给定，这里只描述形状。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/widget_offline_dot" />
+</shape>

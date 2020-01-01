@@ -1,0 +1,48 @@
+# frida 挂钩日志节选(createAuthKey / hmac_md5 / GATT 写帧),已脱敏。设备名与 epoch 时间戳已掩码,车辆 MAC 替换为 $XP_VEHICLE_MAC。
+
+[$PHONE::PID::31859 ]-> {'type': 'send', 'payload': {'tag': 'java-hooked-gatt'}} data: None
+{'type': 'send', 'payload': {'tag': 'ready', 'pid': 31859}} data: None
+{'type': 'send', 'payload': {'tag': 'gatt-write', 'hex': 'ef0104900dafc0'}} data: None
+{'type': 'send', 'payload': {'tag': 'hmac', 'key': '<bad>', 'out': '01ced94225eaa5a9d1b2d876277c28e7'}} data: None
+{'type': 'send', 'payload': {'tag': 'authkey', 'key8': '900dafc0a9dddb53', 'w0': 'c0af0d90', 'w1': '53dbdda9', 'out': '01ced94225eaa5a9d1b2d876277c28e7', 't': <masked>}} data: None
+{'type': 'send', 'payload': {'tag': 'gatt-write', 'hex': 'ef011001ced94225eaa5a9d1b2d876277c28e7'}} data: None
+{'type': 'send', 'payload': {'tag': 'info', 'msg': 'hooked hexStringIncrement'}} data: None
+{'type': 'send', 'payload': {'tag': 'info', 'msg': 'hooked hexStringToBytes'}} data:[$PHONE::PID::31859 ]->  None
+{'type': 'send', 'payload': {'tag': 'info', 'msg': 'hooked MD5Update'}} data: None
+{'type': 'send', 'payload': {'tag': 'info', 'msg': 'hooked MD5Final'}} data: None
+{'type': 'send', 'payload': {'tag': 'info', 'msg': 'hooked createAuthKey'}} data: None
+{'type': 'send', 'payload': {'tag': 'ready', 'pid': 31859}} data: None
+{'type': 'send', 'payload': {'tag': 'incr', 'in': '1A2B3C4D', 'out': '2B3C4D5E', 'bt': 'com.xiaopeng.ble_data_processor.BLEDataProcessor.native_generateAuthKey(Native Method) <- com.xiaopeng.ble_data_processor.BLEDataProcessor.generateAuthKey(Unknown Source:50) <- com.xiaopeng.link.ble.business.carctrl.protocol.send.v1v2.NativeCarCtrlAuthPackager.next(Unknown Source:375) <- com.xiaopeng.link.ble.connect.AuthPeripheral.checkSendNextAuthData(Unknown Source:37) <- com.xiaopeng.link.ble.connect.AuthPeripheral.onReceivedData(Unknown Source:155) <- com.xiaopeng.link.ble.connect.BleConnector$setupPeripheral$2$2$1$1.invokeSuspend(Unknown Source:14)'}} data: None
+{'type': 'send', 'payload': {'tag': 'h2b', 'hex': '2B3C4D5E', 'bytes': '2b3c4d5e00000000', 'outLenAt': '<sp?>'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 4, 'data': '2b3c4d5e'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 52, 'data': '80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 8, 'data': '2000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5final', 'digest': '00000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'hmac', 'keyLen': 8, 'msgLen': 16, 'key': '479642dd81c462c7', 'msg': '<masked-K1>', 'bt': 'com.xiaopeng.ble_data_processor.BLEDataProcessor.native_generateAuthKey(Native Method) <- com.xiaopeng.ble_data_processor.BLEDataProcessor.generateAuthKey(Unknown Source:50) <- com.xiaopeng.link.ble.business.carctrl.protocol.send.v1v2.NativeCarCtrlAuthPackager.next(Unknown Source:375) <- com.xiaopeng.link.ble.connect.AuthPeripheral.checkSendNextAuthData(Unknown Source:37) <- com.xiaopeng.link.ble.connect.AuthPeripheral.onReceivedData(Unknown Source:155) <- com.xiaopeng.link.ble.connect.BleConnector$setupPeripheral$2$2$1$1.invokeSuspend(Unknown Source:14)'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 8, 'data': '479642dd81c462c7'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 48, 'data': '800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 8, 'data': '4002000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5final', 'digest': '00000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 16, 'data': '26a9539d1569b6991426accd75741a94'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 40, 'data': '80000000000000000000000000000000000000000000000000000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 8, 'data': '8002000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5final', 'digest': '00000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'hmac-ret', 'out': '4922e8e7447ead693ecc3433395aad57'}} data: None
+{'type': 'send', 'payload': {'tag': 'createAuthKey', 'key8': '479642dd81c462c7', 'w0': 'dd429647', 'w1': 'c762c481', 'mac': '$XP_VEHICLE_MAC', 'bt': 'com.xiaopeng.ble_data_processor.BLEDataProcessor.native_generateAuthKey(Native Method) <- com.xiaopeng.ble_data_processor.BLEDataProcessor.generateAuthKey(Unknown Source:50) <- com.xiaopeng.link.ble.business.carctrl.protocol.send.v1v2.NativeCarCtrlAuthPackager.next(Unknown Source:375) <- com.xiaopeng.link.ble.connect.AuthPeripheral.checkSendNextAuthData(Unknown Source:37) <- com.xiaopeng.link.ble.connect.AuthPeripheral.onReceivedData(Unknown Source:155) <- com.xiaopeng.link.ble.connect.BleConnector$setupPeripheral$2$2$1$1.invokeSuspend(Unknown Source:14)'}} data: None
+{'type': 'send', 'payload': {'tag': 'incr', 'in': '1A2B3C4D', 'out': '2B3C4D5E', 'bt': 'com.xiaopeng.ble_data_processor.BLEDataProcessor.native_generateAuthKey(Native Method) <- com.xiaopeng.ble_data_processor.BLEDataProcessor.generateAuthKey(Unknown Source:50) <- com.xiaopeng.link.ble.business.carctrl.protocol.send.v1v2.NativeCarCtrlAuthPackager.next(Unknown Source:375) <- com.xiaopeng.link.ble.connect.AuthPeripheral.checkSendNextAuthData(Unknown Source:37) <- com.xiaopeng.link.ble.connect.AuthPeripheral.onReceivedData(Unknown Source:155) <- com.xiaopeng.link.ble.connect.BleConnector$setupPeripheral$2$2$1$1.invokeSuspend(Unknown Source:14)'}} data: None
+{'type': 'send', 'payload': {'tag': 'h2b', 'hex': '2B3C4D5E', 'bytes': '2b3c4d5e00000000', 'outLenAt': '<sp?>'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 4, 'data': '2b3c4d5e'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 52, 'data': '80000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 8, 'data': '2000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5final', 'digest': '00000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'hmac', 'keyLen': 8, 'msgLen': 16, 'key': '620a391ee078be4e', 'msg': '<masked-K1>', 'bt': 'com.xiaopeng.ble_data_processor.BLEDataProcessor.native_generateAuthKey(Native Method) <- com.xiaopeng.ble_data_processor.BLEDataProcessor.generateAuthKey(Unknown Source:50) <- com.xiaopeng.link.ble.business.carctrl.protocol.send.v1v2.NativeCarCtrlAuthPackager.next(Unknown Source:375) <- com.xiaopeng.link.ble.connect.AuthPeripheral.checkSendNextAuthData(Unknown Source:37) <- com.xiaopeng.link.ble.connect.AuthPeripheral.onReceivedData(Unknown Source:155) <- com.xiaopeng.link.ble.connect.BleConnector$setupPeripheral$2$2$1$1.invokeSuspend(Unknown Source:14)'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 8, 'data': '620a391ee078be4e'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 48, 'data': '800000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 8, 'data': '4002000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5final', 'digest': '00000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 16, 'data': 'b61fcdbbf4221183f0888a0468043490'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 40, 'data': '80000000000000000000000000000000000000000000000000000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5upd', 'len': 8, 'data': '8002000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'md5final', 'digest': '00000000000000000000000000000000'}} data: None
+{'type': 'send', 'payload': {'tag': 'hmac-ret', 'out': 'f03ad77b7855f0dff0a72f60fbcd5d04'}} data: None
+{'type': 'send', 'payload': {'tag': 'createAuthKey', 'key8': '620a391ee078be4e', 'w0': '1e390a62', 'w1': '4ebe78e0', 'mac': '$XP_VEHICLE_MAC', 'bt': 'com.xiaopeng.ble_data_processor.BLEDataProcessor.native_generateAuthKey(Native Method) <- com.xiaopeng.ble_data_processor.BLEDataProcessor.generateAuthKey(Unknown Source:50) <- com.xiaopeng.link.ble.business.carctrl.protocol.send.v1v2.NativeCarCtrlAuthPackager.next(Unknown Source:375) <- com.xiaopeng.link.ble.connect.AuthPeripheral.checkSendNextAuthData(Unknown Source:37) <- com.xiaopeng.link.ble.connect.AuthPeripheral.onReceivedData(Unknown Source:155) <- com.xiaopeng.link.ble.connect.BleConnector$setupPeripheral$2$2$1$1.invokeSuspend(Unknown Source:14)'}} data: None

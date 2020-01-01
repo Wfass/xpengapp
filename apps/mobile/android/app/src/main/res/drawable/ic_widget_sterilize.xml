@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  sanitizer · 高温抑菌
+
+  24dp 视口、单色填充 @color/widget_ink（亮暗各一套值）；强调/警示键帽上的白色或
+  深色前景由 WidgetKeycap 在运行时用 setColorFilter 覆盖，不另存多份图标。
+
+  路径取自应用内 Material Symbols 字体子集的字形轮廓（fontTools 导出，y 轴翻转），
+  与主 App 的图标字形逐像素一致。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_ink"
+        android:pathData="M17 8Q16.38 8 15.94 7.56Q15.5 7.12 15.5 6.5Q15.5 6.07 15.93 5.37Q16.35 4.67 17 4Q17.65 4.67 18.08 5.37Q18.5 6.07 18.5 6.5Q18.5 7.12 18.06 7.56Q17.62 8 17 8ZM19.5 15Q18.45 15 17.73 14.27Q17 13.55 17 12.5Q17 11.62 17.77 10.34Q18.55 9.05 19.5 8Q20.45 9.05 21.23 10.34Q22 11.62 22 12.5Q22 13.55 21.27 14.27Q20.55 15 19.5 15ZM9 18H11V16H13V14H11V12H9V14H7V16H9ZM6 22Q5.18 22 4.59 21.41Q4 20.82 4 20V12Q4 9.75 5.43 8.1Q6.85 6.45 9 6.1V4H7V2H13Q13.85 2 14.6 2.26Q15.35 2.52 16 3L14.55 4.45Q14.2 4.25 13.81 4.12Q13.43 4 13 4H11V6.1Q13.15 6.45 14.57 8.1Q16 9.75 16 12V20Q16 20.82 15.41 21.41Q14.83 22 14 22ZM6 20H14Q14 20 14 20Q14 20 14 20V12Q14 10.35 12.82 9.18Q11.65 8 10 8Q8.35 8 7.17 9.18Q6 10.35 6 12V20Q6 20 6 20Q6 20 6 20ZM6 20Q6 20 6 20Q6 20 6 20Q6 20 7.17 20Q8.35 20 10 20Q11.65 20 12.82 20Q14 20 14 20Q14 20 14 20Q14 20 14 20Z" />
+</vector>

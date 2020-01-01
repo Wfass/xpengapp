@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  lock · 中控锁已锁止
+
+  24dp 视口、单色填充 @color/widget_ink（亮暗各一套值）；强调/警示键帽上的白色或
+  深色前景由 WidgetKeycap 在运行时用 setColorFilter 覆盖，不另存多份图标。
+
+  路径取自应用内 Material Symbols 字体子集的字形轮廓（fontTools 导出，y 轴翻转），
+  与主 App 的图标字形逐像素一致。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_ink"
+        android:pathData="M6 22Q5.18 22 4.59 21.41Q4 20.82 4 20V10Q4 9.17 4.59 8.59Q5.18 8 6 8H7V6Q7 3.92 8.46 2.46Q9.93 1 12 1Q14.08 1 15.54 2.46Q17 3.92 17 6V8H18Q18.82 8 19.41 8.59Q20 9.17 20 10V20Q20 20.82 19.41 21.41Q18.82 22 18 22ZM6 20H18Q18 20 18 20Q18 20 18 20V10Q18 10 18 10Q18 10 18 10H6Q6 10 6 10Q6 10 6 10V20Q6 20 6 20Q6 20 6 20ZM14 15Q14 14.17 13.41 13.59Q12.83 13 12 13Q11.18 13 10.59 13.59Q10 14.17 10 15Q10 15.82 10.59 16.41Q11.18 17 12 17Q12.83 17 13.41 16.41Q14 15.82 14 15ZM9 8H15V6Q15 4.75 14.12 3.88Q13.25 3 12 3Q10.75 3 9.88 3.88Q9 4.75 9 6ZM6 20Q6 20 6 20Q6 20 6 20V10Q6 10 6 10Q6 10 6 10Q6 10 6 10Q6 10 6 10V20Q6 20 6 20Q6 20 6 20Z" />
+</vector>

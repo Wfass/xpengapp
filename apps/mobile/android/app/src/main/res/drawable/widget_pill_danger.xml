@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  高风险胶囊：已解锁。 圆角 4dp 状态胶囊。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/widget_danger_bg" />
+    <corners android:radius="@dimen/widget_pill_radius" />
+</shape>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  blinds_closed · 关闭遮阳帘
+
+  24dp 视口、单色填充 @color/widget_ink（亮暗各一套值）；强调/警示键帽上的白色或
+  深色前景由 WidgetKeycap 在运行时用 setColorFilter 覆盖，不另存多份图标。
+
+  路径取自应用内 Material Symbols 字体子集的字形轮廓（fontTools 导出，y 轴翻转），
+  与主 App 的图标字形逐像素一致。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_ink"
+        android:pathData="M2 21V19H4V3H20V19H22V21H13.75Q13.75 21.73 13.24 22.24Q12.73 22.75 12 22.75Q11.28 22.75 10.76 22.24Q10.25 21.73 10.25 21ZM6 15H18V5H6ZM6 19H11V17H6ZM13 19H18V17H13ZM6 5H18H6Z" />
+</vector>

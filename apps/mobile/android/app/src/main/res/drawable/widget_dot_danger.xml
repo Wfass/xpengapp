@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  高风险红点：2×2 顶栏「已解锁」。 6dp 尺寸由布局给定，这里只描述形状。
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/widget_danger_bg" />
+</shape>

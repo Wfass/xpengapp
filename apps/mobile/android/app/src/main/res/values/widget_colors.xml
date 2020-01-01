@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  C1 阳极氧化铝面板 · 明色（阳极氧化原色铝）双套色表。
+
+  取值来自 docs/design/3decc66e5de249bba4020d5cc17ac521.html（bot:UI 设计师定稿，
+  经 bot:UX 审计师两轮收敛）。**这些色值不得改动**：明暗两版共用同一套资源名，
+  只换取值，布局与代码里不出现任何字面色号。
+-->
+<resources>
+    <!-- 外框：面板主体 + 1dp 实线描边（任意壁纸可见） -->
+    <color name="widget_card_bg">#F2F0EA</color>
+    <color name="widget_card_border">#7A7770</color>
+
+    <!-- 机械键帽：常态铝面底、1dp 描边、2dp 机械硬底边 -->
+    <color name="widget_tile_bg">#E7E4DD</color>
+    <color name="widget_tile_border">#C4C0B8</color>
+    <color name="widget_tile_bottom_edge">#171717</color>
+
+    <!-- 文字与图标：主数值/键帽主文字、单位与副摘要 -->
+    <color name="widget_ink">#171717</color>
+    <color name="widget_muted">#55524C</color>
+
+    <!-- 2×4 顶栏电量百分比：稿中明色与主数值同色、暗色退到次要色，
+         所以这里按主题各取色表里已有的那个值，不新增色号。 -->
+    <color name="widget_percent">#171717</color>
+
+    <!-- 16 段能耗刻度条 -->
+    <color name="widget_track_empty">#C4C0B8</color>
+    <color name="widget_track_fill">#171717</color>
+
+    <!-- 活跃强调键帽（空调开启） -->
+    <color name="widget_accent_bg">#D63D00</color>
+    <color name="widget_accent_fg">#FFFFFF</color>
+
+    <!-- 安全态：已锁止文字 / 在线 / 蓝牙 / 充电中刻度 -->
+    <color name="widget_safe">#4E5828</color>
+    <color name="widget_safe_dot">#6F7A3E</color>
+    <color name="widget_safe_pill_bg">#DEE3CE</color>
+    <color name="widget_safe_pill_fg">#4E5828</color>
+
+    <!-- 高风险态：中控锁「已解锁」与失败文案 -->
+    <color name="widget_danger_bg">#B8291E</color>
+    <color name="widget_danger_fg">#FFFFFF</color>
+    <color name="widget_danger_text">#B8291E</color>
+
+    <!-- 执行中：中控锁降饱和红底、顶栏就地反馈文字 -->
+    <color name="widget_busy_danger_bg">#9E443B</color>
+    <color name="widget_busy_danger_fg">#FFFFFF</color>
+    <color name="widget_busy_text">#AB2E00</color>
+
+    <!-- 未知/离线中性灰点（严禁误亮红灯） -->
+    <color name="widget_offline_dot">#8C8981</color>
+</resources>

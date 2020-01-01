@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  wb_sunny · 打开遮阳帘
+
+  24dp 视口、单色填充 @color/widget_ink（亮暗各一套值）；强调/警示键帽上的白色或
+  深色前景由 WidgetKeycap 在运行时用 setColorFilter 覆盖，不另存多份图标。
+
+  路径取自应用内 Material Symbols 字体子集的字形轮廓（fontTools 导出，y 轴翻转），
+  与主 App 的图标字形逐像素一致。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_ink"
+        android:pathData="M11 4V1H13V4ZM11 23V20H13V23ZM20 13V11H23V13ZM1 13V11H4V13ZM18.7 6.7 17.3 5.3 19.05 3.5 20.5 4.95ZM4.95 20.5 3.5 19.05 5.3 17.3 6.7 18.7ZM19.05 20.5 17.3 18.7 18.7 17.3 20.5 19.05ZM5.3 6.7 3.5 4.95 4.95 3.5 6.7 5.3ZM12 18Q9.5 18 7.75 16.25Q6 14.5 6 12Q6 9.5 7.75 7.75Q9.5 6 12 6Q14.5 6 16.25 7.75Q18 9.5 18 12Q18 14.5 16.25 16.25Q14.5 18 12 18ZM12 16Q13.68 16 14.84 14.84Q16 13.67 16 12Q16 10.32 14.84 9.16Q13.68 8 12 8Q10.33 8 9.16 9.16Q8 10.32 8 12Q8 13.67 9.16 14.84Q10.33 16 12 16ZM12 12Q12 12 12 12Q12 12 12 12Q12 12 12 12Q12 12 12 12Q12 12 12 12Q12 12 12 12Q12 12 12 12Q12 12 12 12Z" />
+</vector>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  能耗条进度（充电中）：填充色 widget_safe。
+
+  背景层是 16 段空槽，进度层是 16 段全亮图按进度裁剪；配合 max=16 时，
+  裁剪边界正好落在段间隙（见 widget_seg_track.xml 的几何说明）。
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:drawable="@drawable/widget_seg_track" />
+    <item android:id="@android:id/progress">
+        <clip
+            android:drawable="@drawable/widget_seg_safe"
+            android:clipOrientation="horizontal"
+            android:gravity="left" />
+    </item>
+</layer-list>

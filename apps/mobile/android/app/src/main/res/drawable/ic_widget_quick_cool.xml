@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  severe_cold · 极速降温
+
+  24dp 视口、单色填充 @color/widget_ink（亮暗各一套值）；强调/警示键帽上的白色或
+  深色前景由 WidgetKeycap 在运行时用 setColorFilter 覆盖，不另存多份图标。
+
+  路径取自应用内 Material Symbols 字体子集的字形轮廓（fontTools 导出，y 轴翻转），
+  与主 App 的图标字形逐像素一致。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_ink"
+        android:pathData="M20 10Q19.58 10 19.29 9.71Q19 9.42 19 9Q19 8.57 19.29 8.29Q19.58 8 20 8Q20.43 8 20.71 8.29Q21 8.57 21 9Q21 9.42 20.71 9.71Q20.43 10 20 10ZM10 22V18.4L7.4 21L6 19.6L10 15.6V14H8.4L4.4 18L3 16.6L5.6 14H2V12H5.6L3 9.4L4.4 8L8.4 12H10V10.4L6 6.4L7.4 5L10 7.6V4H12V7.6L14.6 5L16 6.4L12 10.4V12H20V14H16.4L19 16.6L17.6 18L13.6 14H12V15.6L16 19.6L14.6 21L12 18.4V22ZM19 7V2H21V7Z" />
+</vector>

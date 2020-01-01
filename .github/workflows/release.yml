@@ -1,0 +1,104 @@
+name: release
+
+# 打 tag 触发：v0.2.0 → versionName 0.2.0，产物挂到同名 Release 上。
+# 应用内更新（apps/mobile/src/core/update.ts）拉的就是这个 Release 的 assets，
+# 两边靠文件名约定对接：xpcarinfo-<version>-<abi>.apk 与 xpcarinfo-<version>-universal.apk。
+on:
+  push:
+    tags:
+      - 'v*'
+  # 手动跑一次只为验证流水线，不发布
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # tag 名（如 v0.2.0）；用前会去掉前导 v。手动触发时给一个不会被当成正式版的占位。
+      XP_TAG: ${{ github.ref_type == 'tag' && github.ref_name || 'v0.0.0-dev' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.11.0
+          cache: pnpm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # ubuntu runner 自带 Android SDK（ANDROID_SDK_ROOT 已设好），只需补 build.gradle
+      # 要求而 runner 没预装的三个包。不引 android-actions/setup-android：它会在新版
+      # cmdline-tools 上去装已被移除的 `tools` 包，直接失败。
+      - name: Install Android SDK components
+        run: |
+          # sdkmanager 不在 PATH 上，runner 的 cmdline-tools 版本号随镜像变化，动态找
+          SDKMGR=$(ls -d "$ANDROID_SDK_ROOT"/cmdline-tools/*/bin/sdkmanager | head -1)
+          echo "sdkmanager: $SDKMGR"
+          yes | "$SDKMGR" --licenses > /dev/null
+          "$SDKMGR" --install "ndk;27.1.12297006" "build-tools;37.0.0" "platforms;android-37.0"
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/27.1.12297006" >> "$GITHUB_ENV"
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Decode keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.XP_RELEASE_KEYSTORE_B64 }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+
+      - name: Build release APKs
+        env:
+          XP_RELEASE_STORE_PASSWORD: ${{ secrets.XP_RELEASE_STORE_PASSWORD }}
+          XP_RELEASE_KEY_ALIAS: ${{ secrets.XP_RELEASE_KEY_ALIAS }}
+          XP_RELEASE_KEY_PASSWORD: ${{ secrets.XP_RELEASE_KEY_PASSWORD }}
+        run: |
+          cd apps/mobile/android
+          # versionName 必须与 release 的 tag 去掉 v 后完全一致：应用内更新拿
+          # 安装包的 versionName 和 GitHub 上最新的 tag 比，两边格式不同就会永远报有更新。
+          VERSION="${XP_TAG#v}"
+          # versionCode 不在这里给：由 app/build.gradle 按构建时刻的 epoch 分钟数生成。
+          # 原先用 run_number + 1000，与本地手写的号段互不相干，本地一旦传过更大的号
+          # （2024-01-19 本地 1031、CI 1011），正式版就被系统当降级包拒装，而 run_number
+          # 涨得慢追不上。时间戳单调且与构建来源无关，两边不可能撞号。
+          ./gradlew assembleRelease --no-daemon \
+            -PxpVersionName="$VERSION" \
+            -PxpReleaseStoreFile="$RUNNER_TEMP/release.keystore" \
+            -PxpReleaseStorePassword="$XP_RELEASE_STORE_PASSWORD" \
+            -PxpReleaseKeyAlias="$XP_RELEASE_KEY_ALIAS" \
+            -PxpReleaseKeyPassword="$XP_RELEASE_KEY_PASSWORD"
+
+      - name: Collect and rename APKs
+        run: |
+          VERSION="${XP_TAG#v}"
+          OUT="$RUNNER_TEMP/out"
+          mkdir -p "$OUT"
+          # AGP 的产物名是 app-<abi>-release.apk / app-universal-release.apk
+          for f in apps/mobile/android/app/build/outputs/apk/release/*.apk; do
+            abi=$(basename "$f" .apk)
+            abi=${abi#app-}
+            abi=${abi%-release}
+            cp "$f" "$OUT/xpcarinfo-$VERSION-$abi.apk"
+          done
+          ls -lh "$OUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apks
+          path: ${{ runner.temp }}/out/*.apk
+
+      - name: Publish release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ runner.temp }}/out/*.apk
+          generate_release_notes: true

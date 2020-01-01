@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>小鹏友 · 远程查看</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#ffdbd1",
+            "secondary": "#ab2f00",
+            "on-background": "#1c1c18",
+            "surface-tint": "#5f5e5e",
+            "inverse-surface": "#31312c",
+            "error": "#ba1a1a",
+            "tertiary-container": "#181e00",
+            "primary-container": "#1c1b1b",
+            "on-error": "#ffffff",
+            "on-primary-fixed": "#1c1b1b",
+            "surface-container-high": "#ebe8e1",
+            "on-tertiary-fixed-variant": "#414b14",
+            "outline-variant": "#c4c7c7",
+            "secondary-container": "#d63d00",
+            "primary-fixed-dim": "#c8c6c5",
+            "surface-container-highest": "#e5e2db",
+            "on-secondary-container": "#fffbff",
+            "inverse-primary": "#c8c6c5",
+            "surface-bright": "#fcf9f2",
+            "secondary-fixed-dim": "#ffb59f",
+            "surface-dim": "#dddad3",
+            "surface-variant": "#e5e2db",
+            "tertiary-fixed-dim": "#c1cd88",
+            "on-secondary": "#ffffff",
+            "on-tertiary-container": "#7e894c",
+            "inverse-on-surface": "#f4f0e9",
+            "on-secondary-fixed-variant": "#862300",
+            "on-secondary-fixed": "#3a0a00",
+            "surface-container": "#f1eee6",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface": "#fcf9f2",
+            "on-surface-variant": "#444748",
+            "surface-container-low": "#f7f3ec",
+            "tertiary": "#000000",
+            "tertiary-fixed": "#dde9a2",
+            "outline": "#747878",
+            "on-tertiary-fixed": "#181e00",
+            "on-primary-fixed-variant": "#474746",
+            "error-container": "#ffdad6",
+            "primary": "#000000",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#858383",
+            "primary-fixed": "#e5e2e1",
+            "background": "#fcf9f2",
+            "on-surface": "#1c1c18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["JetBrains Mono"],
+            "title-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-sm": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-inverse-surface flex items-center justify-center min-h-screen p-0 m-0 antialiased selection:bg-secondary-container selection:text-on-secondary">
+<!-- 390x844 Mobile Viewport Frame -->
+<div class="relative w-[390px] h-[844px] bg-surface-container overflow-hidden flex flex-col justify-end border border-primary">
+<!-- Semi-transparent Dark Backdrop (Dimmed Underlying App) -->
+<div class="absolute inset-0 bg-primary/55 z-10"></div>
+<!-- Bottom Sheet Container -->
+<section class="relative z-20 w-full bg-surface-container border-t border-primary flex flex-col" id="remote-view-sheet">
+<!-- Top Drag Handle -->
+<div class="w-full flex justify-center pt-2.5 pb-1.5">
+<div class="w-9 h-1 bg-outline rounded-full"></div>
+</div>
+<!-- 1. 弹层顶栏 (1px #C4C0B8 底线) -->
+<header class="flex items-center justify-between px-4 py-3 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<h1 class="font-title-lg text-title-lg text-on-surface tracking-tight">远程查看</h1>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-dim border border-outline-variant px-1.5 py-0.5 rounded">仅车主</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container inline-block"></span>
+<span class="font-label-md text-label-md text-on-surface-variant">实时画面中</span>
+</div>
+<button aria-label="关闭" class="flex items-center justify-center bg-surface-container-low border border-primary rounded text-on-surface active:translate-y-[1px] transition-transform w-[44px] h-[44px]" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+</button>
+</div>
+</header>
+<!-- Sheet Body -->
+<div class="px-4 py-4 flex flex-col gap-4">
+<!-- 2. 16:9 实时视频监控视窗 -->
+<div class="relative w-full aspect-video bg-primary-container border border-primary overflow-hidden select-none">
+<!-- Minimalist Inline SVG Wide-Angle Reference Grid -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none" fill="none" viewbox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+<!-- Subtle Grid Lines -->
+<line stroke="#444748" stroke-dasharray="3 3" stroke-width="0.5" x1="160" x2="160" y1="0" y2="180"></line>
+<line stroke="#444748" stroke-dasharray="3 3" stroke-width="0.5" x1="0" x2="320" y1="90" y2="90"></line>
+<!-- Wide-angle Distortion Reference Arcs -->
+<path d="M 32 180 Q 160 115 288 180" opacity="0.65" stroke="#747878" stroke-dasharray="4 3" stroke-width="0.75"></path>
+<path d="M 68 180 Q 160 135 252 180" opacity="0.45" stroke="#747878" stroke-width="0.75"></path>
+<!-- Center Crosshair -->
+<line opacity="0.7" stroke="#c4c7c7" stroke-width="0.75" x1="152" x2="168" y1="90" y2="90"></line>
+<line opacity="0.7" stroke="#c4c7c7" stroke-width="0.75" x1="160" x2="160" y1="82" y2="98"></line>
+<!-- Corner Brackets -->
+<path d="M 10 22 L 10 10 L 22 10" stroke="#747878" stroke-width="1"></path>
+<path d="M 298 10 L 310 10 L 310 22" stroke="#747878" stroke-width="1"></path>
+<path d="M 10 158 L 10 170 L 22 170" stroke="#747878" stroke-width="1"></path>
+<path d="M 298 170 L 310 170 L 310 158" stroke="#747878" stroke-width="1"></path>
+</svg>
+<!-- Top-Left Live Badge -->
+<div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 bg-primary/80 border border-outline px-2 py-0.5 rounded">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-sm text-label-sm text-on-primary" id="live-cam-label">LIVE · 前视摄像头</span>
+</div>
+<!-- Top-Right RTMP Status -->
+<div class="absolute top-2.5 right-2.5 bg-primary/80 border border-outline px-2 py-0.5 rounded">
+<span class="font-label-sm text-label-sm text-on-tertiary-container">RTMP 已连接</span>
+</div>
+</div>
+<!-- 3. 四视角实体分段切换器 (4 格并排硬件按键, 1px #171717 硬边) -->
+<div class="grid grid-cols-4 border border-primary bg-surface-container-low divide-x divide-primary">
+<button class="cam-btn relative py-2.5 flex flex-col items-center justify-center bg-primary text-on-primary transition-colors" data-cam="前视摄像头" data-lens="前视广角" type="button">
+<span class="cam-dot absolute top-1.5 w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-lg text-label-lg mt-1">前</span>
+</button>
+<button class="cam-btn relative py-2.5 flex flex-col items-center justify-center bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors" data-cam="后视摄像头" data-lens="后视广角" type="button">
+<span class="cam-dot hidden absolute top-1.5 w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-lg text-label-lg mt-1">后</span>
+</button>
+<button class="cam-btn relative py-2.5 flex flex-col items-center justify-center bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors" data-cam="左视摄像头" data-lens="左侧盲区广角" type="button">
+<span class="cam-dot hidden absolute top-1.5 w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-lg text-label-lg mt-1">左</span>
+</button>
+<button class="cam-btn relative py-2.5 flex flex-col items-center justify-center bg-surface-container-low text-on-surface hover:bg-surface-container-high transition-colors" data-cam="右视摄像头" data-lens="右侧盲区广角" type="button">
+<span class="cam-dot hidden absolute top-1.5 w-1.5 h-1.5 rounded-full bg-secondary-container"></span>
+<span class="font-label-lg text-label-lg mt-1">右</span>
+</button>
+</div>
+<!-- 4. 连接与画面状态规格行 (1px #C4C0B8 发丝线分隔) -->
+<div class="border-t border-b border-outline-variant divide-y divide-outline-variant">
+<div class="flex items-center justify-between py-2.5">
+<span class="font-body-md text-body-md text-on-surface-variant">通道状态</span>
+<span class="font-label-md text-label-md text-on-surface">已建立实时视频流</span>
+</div>
+<div class="flex items-center justify-between py-2.5">
+<span class="font-body-md text-body-md text-on-surface-variant">当前镜头</span>
+<span class="font-label-md text-label-md text-on-surface" id="current-lens-value">前视广角</span>
+</div>
+</div>
+<!-- 5. 轻量异常/提示条示范 (嵌入 #DCD8D0 微凹槽, 带极简提示图标 info) -->
+<div class="bg-surface-dim border border-outline-variant px-3 py-2.5 flex items-start gap-2 rounded">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">若画面中断，可切换视角或重新发起查看（非车主账号无此权限）</p>
+</div>
+<!-- 6. 底部全宽硬件按钮 -->
+<div class="pt-1 pb-2">
+<button class="w-full py-3 bg-surface-container-low border border-primary border-b-[3px] rounded font-label-lg text-label-lg text-on-surface active:translate-y-[2px] active:border-b transition-all" type="button">
+            关闭查看
+          </button>
+</div>
+</div>
+</section>
+</div>
+<script>
+    const camButtons = document.querySelectorAll('.cam-btn');
+    const liveCamLabel = document.getElementById('live-cam-label');
+    const currentLensValue = document.getElementById('current-lens-value');
+
+    camButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        camButtons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary');
+          b.classList.add('bg-surface-container-low', 'text-on-surface');
+          b.querySelector('.cam-dot').classList.add('hidden');
+        });
+
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+        btn.classList.add('bg-primary', 'text-on-primary');
+        btn.querySelector('.cam-dot').classList.remove('hidden');
+
+        liveCamLabel.textContent = `LIVE · ${btn.dataset.cam}`;
+        currentLensValue.textContent = btn.dataset.lens;
+      });
+    });
+  </script>
+</body></html>

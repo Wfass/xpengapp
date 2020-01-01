@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>小鹏友 · 直线召唤</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-container": "#858383",
+            "primary-fixed-dim": "#c8c6c5",
+            "error": "#ba1a1a",
+            "surface-container": "#f1eee6",
+            "surface-container-highest": "#e5e2db",
+            "tertiary-container": "#181e00",
+            "secondary-fixed": "#ffdbd1",
+            "outline": "#747878",
+            "on-error": "#ffffff",
+            "secondary-fixed-dim": "#ffb59f",
+            "inverse-surface": "#31312c",
+            "error-container": "#ffdad6",
+            "tertiary": "#000000",
+            "primary-container": "#1c1b1b",
+            "primary-fixed": "#e5e2e1",
+            "outline-variant": "#c4c7c7",
+            "on-secondary-fixed": "#3a0a00",
+            "surface-variant": "#e5e2db",
+            "secondary": "#ab2f00",
+            "on-tertiary": "#ffffff",
+            "background": "#fcf9f2",
+            "tertiary-fixed": "#dde9a2",
+            "on-primary-fixed-variant": "#474746",
+            "secondary-container": "#d63d00",
+            "surface-container-high": "#ebe8e1",
+            "on-primary": "#ffffff",
+            "on-surface": "#1c1c18",
+            "surface-tint": "#5f5e5e",
+            "surface-container-lowest": "#ffffff",
+            "inverse-on-surface": "#f4f0e9",
+            "on-surface-variant": "#444748",
+            "on-secondary-fixed-variant": "#862300",
+            "on-tertiary-container": "#7e894c",
+            "primary": "#000000",
+            "surface-dim": "#dddad3",
+            "on-tertiary-fixed": "#181e00",
+            "on-background": "#1c1c18",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#c1cd88",
+            "surface": "#fcf9f2",
+            "surface-container-low": "#f7f3ec",
+            "on-primary-fixed": "#1c1b1b",
+            "on-error-container": "#93000a",
+            "on-secondary-container": "#fffbff",
+            "inverse-primary": "#c8c6c5",
+            "surface-bright": "#fcf9f2",
+            "on-tertiary-fixed-variant": "#414b14"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xl": "2rem"
+          },
+          "fontFamily": {
+            "headline-lg": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "label-lg": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "body-md": ["Inter"],
+            "headline-md": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "title-lg": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+    .keycap-pressable {
+      transition: transform 75ms ease, border-bottom-width 75ms ease;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .keycap-pressable:active,
+    .keycap-pressable.is-pressed {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+    @keyframes dashMoveUp {
+      to { stroke-dashoffset: -16; }
+    }
+    @keyframes dashMoveDown {
+      to { stroke-dashoffset: 16; }
+    }
+    .animate-dash-up {
+      animation: dashMoveUp 0.6s linear infinite;
+    }
+    .animate-dash-down {
+      animation: dashMoveDown 0.6s linear infinite;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface-dim flex items-center justify-center min-h-screen p-0 sm:p-4 font-body-md text-on-surface antialiased">
+<!-- 390x844 Mobile Viewport Frame -->
+<div class="relative w-[390px] h-[844px] bg-surface overflow-hidden border border-primary flex flex-col justify-between">
+<!-- Underlying Dimmed Car Control TopAppBar (~120px visible backdrop) -->
+<div class="relative w-full h-[140px] bg-surface-container shrink-0"><div class="absolute inset-0" style="background-color: rgba(23, 23, 23, 0.45);"></div></div>
+<!-- Bottom Sheet Container (Warm Anodized Aluminum Panel) -->
+<main class="relative -mt-5 flex-1 bg-surface-container-high border-t border-primary flex flex-col justify-between px-4 pt-2.5 pb-6 z-10">
+<!-- Top Grabber Handle -->
+<div class="w-full flex justify-center pb-3">
+<div class="w-10 h-1 bg-outline-variant"></div>
+</div>
+<!-- 1. Sheet Header (1px hairline bottom divider) -->
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold tracking-tight">直线召唤</h1>
+<div class="flex items-center gap-2">
+<!-- Bluetooth Status Indicator (No pill, crisp hardware tag) -->
+<div class="flex items-center gap-1.5 px-2 py-1 bg-surface-dim border border-outline-variant rounded-DEFAULT">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container shrink-0"></span>
+<span class="font-label-sm text-label-sm text-on-surface tracking-wider">蓝牙通道已就绪</span>
+</div>
+<!-- Hard-edged Square Close Button -->
+<button aria-label="关闭" class="keycap-pressable flex items-center justify-center bg-surface-container-low border border-primary border-b-[3px] rounded-DEFAULT text-on-surface w-11 h-11" onclick="window.history.back()" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="close">close</span>
+</button>
+</div>
+</div>
+<!-- 2. Summon Status Telemetry Bay (Recessed #DCD8D0 / surface-dim panel, 1px border) -->
+<section class="mt-4 bg-surface-dim border border-outline-variant rounded-lg p-4 flex flex-col items-center text-center">
+<!-- Minimalist 1px Inline SVG Top-Down Sedan + Straight Arrows -->
+<div class="w-full flex justify-center py-2">
+<svg class="overflow-visible" fill="none" height="156" viewbox="0 0 140 156" width="140" xmlns="http://www.w3.org/2000/svg">
+<!-- Forward Dashed Guide & Arrow -->
+<g class="text-on-surface transition-colors duration-150" id="svg-forward-arrow">
+<line id="line-up" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="70" x2="70" y1="38" y2="8"></line>
+<polyline fill="none" points="64,14 70,6 76,14" stroke="currentColor" stroke-width="1.25"></polyline>
+</g>
+<!-- Top-Down Sedan Outline (1px #171717 / on-surface) -->
+<g fill="#ebe8e1" stroke="#1c1c18" stroke-width="1">
+<!-- Main Body -->
+<path d="M50 48 C50 42, 56 39, 70 39 C84 39, 90 42, 90 48 L92 104 C92 110, 86 114, 70 114 C54 114, 48 110, 48 104 Z"></path>
+<!-- Side Mirrors -->
+<path d="M48 56 L42 58 L42 62 L48 61 Z" fill="#dcd8d0"></path>
+<path d="M92 56 L98 58 L98 62 L92 61 Z" fill="#dcd8d0"></path>
+<!-- Windshield -->
+<path d="M53 54 C53 50, 87 50, 87 54 L85 66 C85 68, 55 68, 55 66 Z" fill="#dcd8d0"></path>
+<!-- Rear Window -->
+<path d="M55 92 C55 90, 85 90, 85 92 L86 102 C86 105, 54 105, 54 102 Z" fill="#dcd8d0"></path>
+<!-- Roof Panel -->
+<rect fill="#f7f3ec" height="23" rx="1" width="30" x="55" y="67"></rect>
+</g>
+<!-- Backward Dashed Guide & Arrow -->
+<g class="text-on-surface transition-colors duration-150" id="svg-backward-arrow">
+<line id="line-down" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1" x1="70" x2="70" y1="118" y2="148"></line>
+<polyline fill="none" points="64,142 70,150 76,142" stroke="currentColor" stroke-width="1.25"></polyline>
+</g>
+</svg>
+</div>
+<!-- Status Readout -->
+<div class="mt-2 space-y-1">
+<p class="font-title-lg text-title-lg text-on-surface font-bold tracking-tight" id="summon-status-title">已就绪 · 请按住方向键移动</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="summon-status-sub">松手即刻制动停止 · 请确保车辆前后视野安全</p>
+</div>
+</section>
+<!-- 3. Oversized Hold-to-Move Physical Keycaps (>= 72px height, 1px border + 3px bottom edge) -->
+<section class="mt-4 flex flex-col gap-3">
+<!-- Hold Forward Keycap (with 3px Signal Orange top indicator bar) -->
+<button class="keycap-pressable relative w-full min-h-[80px] bg-surface-container-low border border-primary border-b-[3px] rounded-lg px-5 py-3 flex items-center justify-between overflow-hidden text-left" id="btn-forward" type="button">
+<!-- Signal Orange 3px Top Indicator Bar -->
+<span class="absolute top-0 left-0 right-0 h-[3px] bg-secondary-container" style="background-color: #B83300;"></span>
+<div class="flex items-center gap-4 pt-0.5">
+<div class="w-11 h-11 bg-surface-dim border border-outline-variant rounded-DEFAULT flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary-container text-[24px]" data-icon="arrow_upward">arrow_upward</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-on-surface font-bold">按住向前</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-0.5">长按前进 · 松开即停</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold tracking-widest border border-secondary/40 px-2 py-0.5 rounded-DEFAULT" style="color: #B83300; border-color: #B83300;">HOLD</span>
+</button>
+<!-- Hold Backward Keycap -->
+<button class="keycap-pressable relative w-full min-h-[80px] bg-surface-container-low border border-primary border-b-[3px] rounded-lg px-5 py-3 flex items-center justify-between overflow-hidden text-left" id="btn-backward" type="button">
+<div class="flex items-center gap-4">
+<div class="w-11 h-11 bg-surface-dim border border-outline-variant rounded-DEFAULT flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[24px]" data-icon="arrow_downward">arrow_downward</span>
+</div>
+<div>
+<div class="font-title-lg text-title-lg text-on-surface font-bold">按住向后</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-0.5">长按后退 · 松开即停</div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest border border-outline-variant px-2 py-0.5 rounded-DEFAULT">HOLD</span>
+</button>
+</section>
+<!-- 4. Bottom Full-Width Hardware Exit Button -->
+<div class="mt-4 pt-2 border-t border-outline-variant">
+<button class="keycap-pressable w-full h-12 bg-surface-container-low border border-primary border-b-[3px] rounded-lg font-title-md text-title-md text-on-surface font-semibold flex items-center justify-center" id="btn-exit" type="button">
+          退出召唤
+        </button>
+</div>
+</main>
+</div>
+<script>
+    (function () {
+      const btnForward = document.getElementById('btn-forward');
+      const btnBackward = document.getElementById('btn-backward');
+      const statusTitle = document.getElementById('summon-status-title');
+      const statusSub = document.getElementById('summon-status-sub');
+      const svgForward = document.getElementById('svg-forward-arrow');
+      const svgBackward = document.getElementById('svg-backward-arrow');
+      const lineUp = document.getElementById('line-up');
+      const lineDown = document.getElementById('line-down');
+
+      function setIdle() {
+        btnForward.classList.remove('is-pressed');
+        btnBackward.classList.remove('is-pressed');
+        statusTitle.textContent = '已就绪 · 请按住方向键移动';
+        statusTitle.classList.remove('text-secondary-container');
+        statusTitle.classList.add('text-on-surface');
+        statusSub.textContent = '松手即刻制动停止 · 请确保车辆前后视野安全';
+        svgForward.classList.remove('text-secondary-container');
+        svgBackward.classList.remove('text-secondary-container');
+        lineUp.classList.remove('animate-dash-up');
+        lineDown.classList.remove('animate-dash-down');
+      }
+
+      function activateForward(e) {
+        e.preventDefault();
+        btnForward.classList.add('is-pressed');
+        statusTitle.textContent = '正在向前移动 · 保持按住';
+        statusTitle.classList.remove('text-on-surface');
+        statusTitle.classList.add('text-secondary-container');
+        statusSub.textContent = '蓝牙直连控制中 · 松开手指立即驻车';
+        svgForward.classList.add('text-secondary-container');
+        lineUp.classList.add('animate-dash-up');
+      }
+
+      function activateBackward(e) {
+        e.preventDefault();
+        btnBackward.classList.add('is-pressed');
+        statusTitle.textContent = '正在向后移动 · 保持按住';
+        statusTitle.classList.remove('text-on-surface');
+        statusTitle.classList.add('text-secondary-container');
+        statusSub.textContent = '蓝牙直连控制中 · 松开手指立即驻车';
+        svgBackward.classList.add('text-secondary-container');
+        lineDown.classList.add('animate-dash-down');
+      }
+
+      ['mousedown', 'touchstart'].forEach(evt => {
+        btnForward.addEventListener(evt, activateForward, { passive: false });
+        btnBackward.addEventListener(evt, activateBackward, { passive: false });
+      });
+
+      ['mouseup', 'mouseleave', 'touchend', 'touchcancel'].forEach(evt => {
+        btnForward.addEventListener(evt, setIdle);
+        btnBackward.addEventListener(evt, setIdle);
+      });
+    })();
+  </script>
+</body></html>

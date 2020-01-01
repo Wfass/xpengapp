@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  C1 组件令牌：几何与字号，明暗两版共用同一套。
+
+  取值来自 docs/design/3decc66e5de249bba4020d5cc17ac521.html（2×4 320×160dp、
+  1×4 320×68dp、2×2 156×156dp）。稿是 1:1 的 dp 图，所以这里不做缩放换算：
+  键帽 50dp、间距 6dp、圆角 10dp、描边 1dp、硬底边 2dp 都与稿一致。
+-->
+<resources>
+    <!-- 外框：圆角按档位不同，描边统一 1dp 实线 -->
+    <dimen name="widget_card_radius_2x4">22dp</dimen>
+    <dimen name="widget_card_radius_1x4">16dp</dimen>
+    <dimen name="widget_card_radius_2x2">22dp</dimen>
+    <dimen name="widget_card_padding_2x4">12dp</dimen>
+    <dimen name="widget_card_padding_1x4">8dp</dimen>
+    <dimen name="widget_card_padding_2x2">10dp</dimen>
+
+    <!-- 机械键帽：50dp 高、6dp 间距、10dp 圆角、18dp 图标、12sp 标签 -->
+    <dimen name="widget_tile_height">50dp</dimen>
+    <dimen name="widget_tile_gap">6dp</dimen>
+    <dimen name="widget_tile_radius">10dp</dimen>
+    <dimen name="widget_tile_icon">18dp</dimen>
+    <dimen name="widget_tile_label_size">12sp</dimen>
+    <dimen name="widget_tile_label_gap_2x4">4dp</dimen>
+    <dimen name="widget_tile_label_gap">2dp</dimen>
+
+    <!-- 键帽角标安全绿点 / 顶栏状态点 -->
+    <dimen name="widget_dot">6dp</dimen>
+    <dimen name="widget_dot_inset">6dp</dimen>
+
+    <!-- 2×4 读数区：26sp 主数值 + 12sp 单位 + 13sp 百分比 -->
+    <dimen name="widget_range_value_size">26sp</dimen>
+    <dimen name="widget_unit_size">12sp</dimen>
+    <dimen name="widget_percent_size">13sp</dimen>
+    <!-- 16 段能耗条：每段 8×6dp、间距 2dp，共 160dp -->
+    <dimen name="widget_seg_width">160dp</dimen>
+    <dimen name="widget_seg_height">6dp</dimen>
+    <dimen name="widget_seg_margin_top">6dp</dimen>
+
+    <!-- 状态胶囊：圆角 4dp、10sp -->
+    <dimen name="widget_pill_radius">4dp</dimen>
+    <dimen name="widget_pill_size">10sp</dimen>
+    <dimen name="widget_pill_padding_h">4dp</dimen>
+    <dimen name="widget_pill_padding_v">1dp</dimen>
+
+    <!-- 状态行字号：2×4 副行 12sp、元信息 10sp -->
+    <dimen name="widget_status_size">12sp</dimen>
+    <dimen name="widget_meta_size">10sp</dimen>
+    <dimen name="widget_meta_icon">12dp</dimen>
+
+    <!-- 刷新热区：2×4 右上 48×48dp（内嵌 20dp 图标）；2×2 整条 34dp 状态行 -->
+    <dimen name="widget_refresh_hot">48dp</dimen>
+    <dimen name="widget_refresh_icon_small">15dp</dimen>
+    <dimen name="widget_status_row_height">34dp</dimen>
+</resources>

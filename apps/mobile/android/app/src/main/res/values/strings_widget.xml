@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  C1 组件文案。键帽标签与主 App 车控页的短标签一致（≤4 字），避免在 80dp 宽的格位里
+  被 ellipsize 截断；状态行文案按 docs/design 定稿的优先级排列。
+-->
+<resources>
+    <string name="widget_placeholder">—</string>
+    <!-- 2×2 顶栏紧凑读数占位：组件库预览/首次渲染时不显示空白 -->
+    <string name="widget_status_placeholder">—·—</string>
+    <string name="widget_unit_km">km</string>
+
+    <!-- 14 项快捷指令的键帽短标签 -->
+    <string name="widget_label_door_lock">中控锁</string>
+    <string name="widget_label_unlocked">已解锁</string>
+    <string name="widget_label_ac">空调</string>
+    <string name="widget_label_tailgate">尾门</string>
+    <string name="widget_label_flash">闪灯</string>
+    <string name="widget_label_temp_park">临停</string>
+    <string name="widget_label_window_vent">通风</string>
+    <string name="widget_label_window_close">关窗</string>
+    <string name="widget_label_shade_open">开帘</string>
+    <string name="widget_label_shade_close">关帘</string>
+    <string name="widget_label_horn">鸣笛</string>
+    <string name="widget_label_quick_cool">速冷</string>
+    <string name="widget_label_quick_warm">速热</string>
+    <string name="widget_label_sterilize">抑菌</string>
+    <string name="widget_label_sentinel">哨兵</string>
+
+    <!-- 键帽执行中/短暂反馈 -->
+    <string name="widget_label_pending">执行中…</string>
+    <string name="widget_label_locking">锁车中…</string>
+    <string name="widget_label_unlocking">解锁中…</string>
+    <string name="widget_label_sent">已发送</string>
+    <string name="widget_label_failed">失败</string>
+
+    <!-- 中控锁状态胶囊 -->
+    <string name="widget_lock_locked">已锁止</string>
+    <string name="widget_lock_unlocked">已解锁</string>
+    <string name="widget_lock_unknown">—</string>
+
+    <!-- 顶栏就地反馈：● 正在{动作}… / ● {结果} -->
+    <string name="widget_dot_prefix">● </string>
+    <string name="widget_busy_format">正在%1$s…</string>
+
+    <!-- 动作动词（拼进「正在…」与键帽执行中文案） -->
+    <string name="widget_verb_lock">锁车</string>
+    <string name="widget_verb_unlock">解锁</string>
+    <string name="widget_verb_ac_on">开空调</string>
+    <string name="widget_verb_ac_off">关空调</string>
+    <string name="widget_verb_tailgate">开合尾门</string>
+    <string name="widget_verb_flash">闪灯</string>
+    <string name="widget_verb_horn">鸣笛</string>
+    <string name="widget_verb_temp_park">开启临停</string>
+    <string name="widget_verb_window_vent">通风</string>
+    <string name="widget_verb_window_close">关窗</string>
+    <string name="widget_verb_shade_open">打开遮阳帘</string>
+    <string name="widget_verb_shade_close">关闭遮阳帘</string>
+    <string name="widget_verb_quick_cool">降温</string>
+    <string name="widget_verb_quick_warm">升温</string>
+    <string name="widget_verb_sterilize">抑菌</string>
+    <string name="widget_verb_sentinel">切换哨兵</string>
+    <string name="widget_verb_refresh">刷新</string>
+    <!-- 锁状态未知时的中性动词：不猜「锁车」还是「解锁」 -->
+    <string name="widget_verb_execute">执行</string>
+
+    <!-- 2×4 状态副行 -->
+    <string name="widget_status_doors_open">车门未全关</string>
+    <string name="widget_status_charging_remain">充电中 · 约 %1$d 分充满</string>
+    <string name="widget_status_charging">充电中</string>
+    <!-- 空调摘要按可用数据逐级拼：目标温度 → 只有开关态；车内温度有值才追加 -->
+    <string name="widget_climate_on">空调 %1$s°C</string>
+    <string name="widget_climate_on_no_temp">空调已开启</string>
+    <string name="widget_climate_off">空调已关</string>
+    <string name="widget_climate_inner_suffix"> · 车内 %1$s°C</string>
+    <string name="widget_status_hint">点击右上刷新车况</string>
+
+    <!-- 2×2 顶栏优先状态词 -->
+    <string name="widget_priority_busy">执行中…</string>
+    <string name="widget_priority_failed">失败</string>
+    <string name="widget_priority_succeeded">已执行</string>
+    <string name="widget_priority_doors">门未关</string>
+    <string name="widget_priority_unlocked">已解锁</string>
+
+    <!-- 无障碍 -->
+    <string name="widget_action_refresh">刷新车辆状态</string>
+
+    <!-- 前台服务退路用的通知（只在普通 startService 被系统拒绝时出现） -->
+    <string name="widget_channel_name">桌面组件指令</string>
+    <string name="widget_channel_desc">从桌面组件下发车控指令时短暂显示</string>
+    <string name="widget_fgs_title">正在执行车控指令</string>
+    <string name="widget_fgs_text">完成后自动消失</string>
+    <string name="widget_feedback_blocked">失败：无法后台执行，请打开 App</string>
+
+    <!-- 组件选择器里的说明 -->
+    <string name="widget_desc_2x2">车控快捷操作</string>
+    <string name="widget_desc_1x4">车控快捷操作</string>
+    <string name="widget_desc_2x4">车控状态与快捷操作</string>
+</resources>

@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  2×2 四宫格车控面板（156×156dp）
+
+  几何对齐 docs/design/3decc66e5de249bba4020d5cc17ac521.html：22dp 圆角外框 +
+  1dp 实线描边、内边距 10dp；顶部状态行 34dp，下面 2×2 四个 50dp 机械键帽
+  （横纵间距 6dp）。
+
+  两行键帽用 weight 等分剩余高度（目标尺寸下 48dp、更大格位下自动回到 50dp），
+  这样 2×2 落在比 156dp 略小的 launcher 格位里也不会把底边裁掉。
+
+  刷新热区按 bot:UX 审计师的「方案 A」落地：**整条顶部状态行（match_parent × 34dp）
+  绑定刷新 PendingIntent**，与键帽区完全垂直分离（0px 重叠），点击面积 156×34dp，
+  比原来右上角 48×48 的悬浮热区更大，也不会和「空调」键帽抢同一片像素。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@drawable/widget_card_2x2"
+    android:padding="@dimen/widget_card_padding_2x2">
+
+    <!-- 状态行：整条可点刷新（0 重叠热区） -->
+    <LinearLayout
+        android:id="@+id/widget_status_row"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/widget_status_row_height"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp">
+
+        <ImageView
+            android:id="@+id/widget_status_dot"
+            android:layout_width="@dimen/widget_dot"
+            android:layout_height="@dimen/widget_dot"
+            android:src="@drawable/widget_dot_offline"
+            android:contentDescription="@null" />
+
+        <TextView
+            android:id="@+id/widget_status"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:fontFeatureSettings="tnum"
+            android:text="@string/widget_status_placeholder"
+            android:textColor="@color/widget_ink"
+            android:textSize="@dimen/widget_meta_size" />
+
+        <TextView
+            android:id="@+id/widget_priority"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="@color/widget_danger_text"
+            android:textSize="@dimen/widget_meta_size"
+            android:textStyle="bold"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/widget_refresh_small"
+            android:layout_width="@dimen/widget_refresh_icon_small"
+            android:layout_height="@dimen/widget_refresh_icon_small"
+            android:layout_marginStart="4dp"
+            android:src="@drawable/ic_widget_refresh"
+            android:contentDescription="@string/widget_action_refresh" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <FrameLayout
+                android:id="@+id/widget_slot_0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/widget_keycap_normal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/widget_icon_0"
+                        android:layout_width="@dimen/widget_tile_icon"
+                        android:layout_height="@dimen/widget_tile_icon"
+                        android:src="@drawable/ic_widget_lock"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_label_0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="@dimen/widget_tile_label_gap"
+                        android:includeFontPadding="false"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/widget_ink"
+                        android:text="@string/widget_label_door_lock"
+                    android:textSize="@dimen/widget_tile_label_size" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_dot_0"
+                    android:layout_width="@dimen/widget_dot"
+                    android:layout_height="@dimen/widget_dot"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/widget_dot_inset"
+                    android:src="@drawable/widget_dot_safe"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/widget_slot_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/widget_tile_gap"
+                android:background="@drawable/widget_keycap_normal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/widget_icon_1"
+                        android:layout_width="@dimen/widget_tile_icon"
+                        android:layout_height="@dimen/widget_tile_icon"
+                        android:src="@drawable/ic_widget_ac"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_label_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="@dimen/widget_tile_label_gap"
+                        android:includeFontPadding="false"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/widget_ink"
+                        android:text="@string/widget_label_ac"
+                    android:textSize="@dimen/widget_tile_label_size" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_dot_1"
+                    android:layout_width="@dimen/widget_dot"
+                    android:layout_height="@dimen/widget_dot"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/widget_dot_inset"
+                    android:src="@drawable/widget_dot_safe"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+        </LinearLayout>
+
+        <!-- 间距条：用独立 FrameLayout 而不是第二行的 marginTop，
+             否则第一行吃掉间距、第二行被挤小，两行会差 6dp 高度。 -->
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/widget_tile_gap" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:baselineAligned="false">
+
+            <FrameLayout
+                android:id="@+id/widget_slot_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/widget_keycap_normal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/widget_icon_2"
+                        android:layout_width="@dimen/widget_tile_icon"
+                        android:layout_height="@dimen/widget_tile_icon"
+                        android:src="@drawable/ic_widget_trunk"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_label_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="@dimen/widget_tile_label_gap"
+                        android:includeFontPadding="false"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/widget_ink"
+                        android:text="@string/widget_label_tailgate"
+                    android:textSize="@dimen/widget_tile_label_size" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_dot_2"
+                    android:layout_width="@dimen/widget_dot"
+                    android:layout_height="@dimen/widget_dot"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/widget_dot_inset"
+                    android:src="@drawable/widget_dot_safe"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/widget_slot_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/widget_tile_gap"
+                android:background="@drawable/widget_keycap_normal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/widget_icon_3"
+                        android:layout_width="@dimen/widget_tile_icon"
+                        android:layout_height="@dimen/widget_tile_icon"
+                        android:src="@drawable/ic_widget_flash"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_label_3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="@dimen/widget_tile_label_gap"
+                        android:includeFontPadding="false"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/widget_ink"
+                        android:text="@string/widget_label_flash"
+                    android:textSize="@dimen/widget_tile_label_size" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_dot_3"
+                    android:layout_width="@dimen/widget_dot"
+                    android:layout_height="@dimen/widget_dot"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/widget_dot_inset"
+                    android:src="@drawable/widget_dot_safe"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

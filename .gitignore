@@ -1,0 +1,29 @@
+# 下载的 APK、解包产物、逆向工具，都不入版本库
+work/
+.tools/
+.pixi/
+.sdk/
+__pycache__/
+
+# JS 依赖与构建产物
+node_modules/
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/android/build/
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
+# Metro 产物：每次构建重新生成，不提交
+apps/mobile/android/app/src/main/assets/index.android.bundle
+apps/mobile/android/app/src/main/res/drawable-*/
+apps/mobile/android/app/src/main/res/raw/
+
+.DS_Store
+
+# release 签名密钥与口令：绝不入库
+.release-keys/
+
+.worktrees/
+
+# release 签名密钥与口令：本地留一份用于构建，CI 从 GitHub Secrets 取同一份。
+apps/mobile/android/keystore/*.jks
+apps/mobile/android/keystore/signing.properties

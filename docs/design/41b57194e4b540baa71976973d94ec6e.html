@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>小鹏友 · 靠近解闭锁配置</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-fixed": "#e5e2e1",
+            "primary": "#000000",
+            "on-error": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#3a0a00",
+            "surface-tint": "#5f5e5e",
+            "on-tertiary-fixed-variant": "#414b14",
+            "on-primary-fixed": "#1c1b1b",
+            "on-primary": "#ffffff",
+            "surface-dim": "#dddad3",
+            "on-secondary-container": "#fffbff",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed": "#dde9a2",
+            "on-tertiary": "#ffffff",
+            "on-background": "#1c1c18",
+            "primary-container": "#1c1b1b",
+            "tertiary-fixed-dim": "#c1cd88",
+            "inverse-surface": "#31312c",
+            "secondary-fixed": "#ffdbd1",
+            "background": "#fcf9f2",
+            "tertiary": "#000000",
+            "inverse-on-surface": "#f4f0e9",
+            "outline-variant": "#c4c7c7",
+            "on-surface-variant": "#444748",
+            "surface-container-highest": "#e5e2db",
+            "primary-fixed-dim": "#c8c6c5",
+            "inverse-primary": "#c8c6c5",
+            "on-primary-container": "#858383",
+            "surface-variant": "#e5e2db",
+            "surface": "#fcf9f2",
+            "surface-bright": "#fcf9f2",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "on-surface": "#1c1c18",
+            "tertiary-container": "#181e00",
+            "surface-container": "#f1eee6",
+            "secondary": "#ab2f00",
+            "secondary-fixed-dim": "#ffb59f",
+            "surface-container-high": "#ebe8e1",
+            "error": "#ba1a1a",
+            "outline": "#747878",
+            "on-tertiary-container": "#7e894c",
+            "on-primary-fixed-variant": "#474746",
+            "on-tertiary-fixed": "#181e00",
+            "surface-container-low": "#f7f3ec",
+            "on-secondary-fixed-variant": "#862300",
+            "secondary-container": "#d63d00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "margin": "1.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "space-sm": "0.5rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter"],
+            "label-lg": ["JetBrains Mono"],
+            "title-lg": ["Inter"],
+            "headline-lg": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "title-md": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      vertical-align: middle;
+    }
+    .keycap {
+      border-width: 1px;
+      border-bottom-width: 3px;
+      transition: transform 80ms ease, border-bottom-width 80ms ease;
+    }
+    .keycap:active {
+      border-bottom-width: 1px;
+      transform: translateY(2px);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-primary-container/75 min-h-screen flex justify-center items-end antialiased selection:bg-secondary-container selection:text-on-secondary" style="background-color: rgba(23, 23, 23, 0.45);">
+<!-- 390px 竖屏底部弹层容器 -->
+<div class="w-full max-w-[390px] min-h-screen flex flex-col justify-end">
+<!-- 顶部半透明暗色背景遮罩（体现 Bottom Sheet 形态） -->
+<div class="h-12 w-full flex items-center justify-between px-space-md text-inverse-on-surface/70"></div>
+<!-- 弹层主体：暖阳极氧化铝面板 -->
+<main class="w-full bg-surface-container-highest border-t border-x border-primary-container rounded-t-xl flex flex-col overflow-hidden">
+<!-- 顶部居中短抓手条 -->
+<div class="w-full pt-space-sm pb-space-xs flex justify-center">
+<div class="w-10 h-1 bg-outline-variant rounded-full"></div>
+</div>
+<!-- 1. 弹层顶栏 -->
+<header class="flex items-center justify-between px-space-md py-space-sm border-b border-outline-variant">
+<div class="flex items-center gap-space-sm">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container inline-block"></span>
+<h1 class="font-headline-sm text-headline-sm text-on-surface">靠近解闭锁配置</h1>
+</div>
+<button aria-label="关闭" class="keycap bg-surface-container-low border-primary-container text-on-surface rounded-lg flex items-center justify-center w-[44px] h-[44px]" type="button">
+<span class="material-symbols-outlined text-title-md">close</span>
+</button>
+</header>
+<!-- 弹层内容区 -->
+<div class="px-space-md overflow-y-auto py-space-sm space-y-space-sm">
+<!-- 2. 「01 标定解锁距离」（上区） -->
+<section class="border-b border-primary-container space-y-space-sm pb-space-sm">
+<div class="flex items-center justify-between">
+<h2 class="font-label-lg text-label-lg text-on-surface">01 标定解锁距离</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">RSSI · -75 dBm</span>
+</div>
+<!-- 采样状态微凹仪表盒 -->
+<div class="bg-surface-dim border border-outline-variant rounded-lg space-y-space-sm p-space-sm">
+<div class="flex items-baseline justify-center gap-space-xs"><span class="font-headline-lg-mobile text-headline-lg-mobile font-label-lg text-on-surface tabular-nums" id="countdown-value">-75</span><span class="font-label-lg text-label-lg text-on-surface-variant">dBm</span></div>
+<!-- 15 格精密采样刻度进度条 -->
+<div class="grid grid-cols-15 gap-1 w-full" id="sampling-ticks" style="grid-template-columns: repeat(15, minmax(0, 1fr));">
+<div class="h-3 bg-secondary-container border border-primary-container rounded-sm"></div>
+<div class="h-3 bg-secondary-container border border-primary-container rounded-sm"></div>
+<div class="h-3 bg-secondary-container border border-primary-container rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+<div class="h-3 bg-surface-container-highest border border-outline-variant rounded-sm"></div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-label-sm text-label-sm text-on-surface tabular-nums" id="sampling-progress-text">已采 3/15 秒 · 剩余 12 s</span>
+<span class="font-label-sm text-label-sm text-secondary-container" style="color: #AB2E00; font-size: 11px; font-weight: 700;">SAMPLING</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-center pt-space-xs border-t border-outline-variant">
+              请持手机站于期望解锁位置保持不动 · 闭锁阈值自动减 15 dB
+            </p>
+</div>
+<!-- 主硬件键：开始 15 秒采样 -->
+<button class="keycap w-full h-11 bg-secondary-container text-on-secondary border-primary-container rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-space-sm" id="start-sample-btn" style="background-color: #D63D00; color: #FFFFFF;" type="button">
+<span class="material-symbols-outlined text-title-md">sensors</span>
+<span>开始 15 秒采样</span>
+</button>
+<!-- 手动填写阈值行 -->
+<div class="pt-space-sm border-t border-outline-variant flex items-center gap-space-sm">
+<input class="flex-1 px-space-sm bg-surface-dim border border-primary-container rounded-lg font-label-md text-label-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary-container h-11" placeholder="手动阈值（1~120，当前 -75 dBm）" type="text"/>
+<button class="keycap px-space-md bg-surface-container-low border-primary-container rounded-lg font-label-md text-label-md text-on-surface shrink-0 h-11" type="button">
+              确认
+            </button>
+</div>
+</section>
+<!-- 3. 「02 例外设置（WiFi / 地点不自动解闭锁）」（下区） -->
+<section class="space-y-space-sm">
+<h2 class="font-label-lg text-label-lg text-on-surface">02 例外设置（WiFi / 地点不自动解闭锁）</h2>
+<!-- WiFi 名单 -->
+<div class="space-y-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">WIFI 名单</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">2 项</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg divide-y divide-outline-variant" id="wifi-list">
+<div class="flex items-center justify-between px-space-sm py-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-title-md text-on-surface-variant">wifi</span>
+<span class="font-label-md text-label-md text-on-surface">Home_5G</span>
+</div>
+<button aria-label="删除 Home_5G" class="text-on-surface-variant hover:text-secondary-container p-space-xs w-[44px] h-[44px] flex items-center justify-center" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined text-title-md">close</span>
+</button>
+</div>
+<div class="flex items-center justify-between px-space-sm py-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-title-md text-on-surface-variant">wifi</span>
+<span class="font-label-md text-label-md text-on-surface">Office_WiFi</span>
+</div>
+<button aria-label="删除 Office_WiFi" class="text-on-surface-variant hover:text-secondary-container p-space-xs w-[44px] h-[44px] flex items-center justify-center" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined text-title-md">close</span>
+</button>
+</div>
+</div>
+<!-- WiFi 输入与双小键 -->
+<div class="flex items-center gap-space-xs pt-space-xs">
+<input class="flex-1 min-w-0 px-space-sm bg-surface-dim border border-primary-container rounded-lg font-label-md text-label-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-secondary-container h-11" id="wifi-input" placeholder="输入 WiFi 名称" type="text"/>
+<button class="keycap px-space-sm bg-surface-container-low border-primary-container rounded-lg font-label-md text-label-md text-on-surface shrink-0 h-11" id="add-wifi-btn" type="button">
+                添加
+              </button>
+<button class="keycap px-space-sm bg-surface-container-low border-primary-container rounded-lg font-label-md text-label-md text-on-surface shrink-0 h-11" id="add-current-wifi-btn" type="button">
+                加入当前 WiFi
+              </button>
+</div>
+</div>
+<!-- 地点名单 -->
+<div class="space-y-space-xs pt-space-sm border-t border-outline-variant">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-on-surface-variant">地点名单</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">1 项</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg divide-y divide-outline-variant">
+<div class="flex items-center justify-between px-space-sm py-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-title-md text-on-surface-variant">location_on</span>
+<span class="font-body-sm text-body-sm text-on-surface">地库车位 · 半径 100 m</span>
+</div>
+<button aria-label="删除地库车位" class="text-on-surface-variant hover:text-secondary-container p-space-xs w-[44px] h-[44px] flex items-center justify-center" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined text-title-md">close</span>
+</button>
+</div>
+</div>
+<button class="keycap w-full h-11 bg-surface-container-low border-primary-container rounded-lg font-label-md text-label-md text-on-surface flex items-center justify-center gap-space-sm mt-space-xs" type="button">
+<span class="material-symbols-outlined text-title-md">my_location</span>
+<span>记录当前位置（需精确位置权限）</span>
+</button>
+</div>
+</section>
+</div>
+<!-- 4. 底部固定双硬件键 -->
+<footer class="px-space-md bg-surface-container-highest border-t border-outline-variant grid grid-cols-2 gap-space-sm py-space-sm">
+<button class="keycap h-11 bg-surface-container-low border-primary-container rounded-lg font-label-lg text-label-lg text-on-surface" type="button">
+          取消
+        </button>
+<button class="keycap h-11 bg-primary-container border-primary-container rounded-lg font-label-lg text-label-lg text-on-primary" type="button">
+          保存规则
+        </button>
+</footer>
+</main>
+</div>
+<script>
+    // 15秒采样倒计时与刻度条微交互
+    const startBtn = document.getElementById('start-sample-btn');
+    const countdownEl = document.getElementById('countdown-value');
+    const progressTextEl = document.getElementById('sampling-progress-text');
+    const ticksContainer = document.getElementById('sampling-ticks');
+    let samplingTimer = null;
+
+    startBtn.addEventListener('click', () => {
+      if (samplingTimer) clearInterval(samplingTimer);
+      let elapsed = 0;
+      const total = 15;
+
+      const updateUI = () => {
+        countdownEl.textContent = String(total - elapsed);
+        progressTextEl.textContent = `已采 ${elapsed}/${total} 秒`;
+        const ticks = ticksContainer.children;
+        for (let i = 0; i < total; i++) {
+          if (i < elapsed) {
+            ticks[i].className = 'h-3 bg-secondary-container border border-primary-container rounded-sm';
+          } else {
+            ticks[i].className = 'h-3 bg-surface-container-highest border border-outline-variant rounded-sm';
+          }
+        }
+      };
+
+      updateUI();
+      samplingTimer = setInterval(() => {
+        elapsed++;
+        updateUI();
+        if (elapsed >= total) {
+          clearInterval(samplingTimer);
+          samplingTimer = null;
+        }
+      }, 1000);
+    });
+
+    // WiFi 添加微交互
+    const wifiInput = document.getElementById('wifi-input');
+    const wifiList = document.getElementById('wifi-list');
+    const addWifiBtn = document.getElementById('add-wifi-btn');
+    const addCurrentWifiBtn = document.getElementById('add-current-wifi-btn');
+
+    function appendWifiItem(name) {
+      if (!name.trim()) return;
+      const row = document.createElement('div');
+      row.className = 'flex items-center justify-between px-space-sm py-space-sm';
+      row.innerHTML = `
+        <div class="flex items-center gap-space-sm">
+          <span class="material-symbols-outlined text-title-md text-on-surface-variant">wifi</span>
+          <span class="font-label-md text-label-md text-on-surface">${name.trim()}</span>
+        </div>
+        <button type="button" onclick="this.parentElement.remove()" class="text-on-surface-variant hover:text-secondary-container p-space-xs">
+          <span class="material-symbols-outlined text-title-md">close</span>
+        </button>
+      `;
+      wifiList.appendChild(row);
+    }
+
+    addWifiBtn.addEventListener('click', () => {
+      appendWifiItem(wifiInput.value);
+      wifiInput.value = '';
+    });
+
+    addCurrentWifiBtn.addEventListener('click', () => {
+      appendWifiItem('XPENG_5G_HOME');
+    });
+  </script>
+</body></html>

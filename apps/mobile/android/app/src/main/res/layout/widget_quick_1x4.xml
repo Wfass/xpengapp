@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  1×4 横向快捷控制条（320×68dp）
+
+  几何对齐 docs/design/3decc66e5de249bba4020d5cc17ac521.html：16dp 圆角外框 +
+  1dp 实线描边、内边距 8dp；一行 4 个 50dp 机械键帽、间距 6dp，整行在 52dp 内容
+  高度里垂直居中。除这 4 格不显示任何东西——这一档是「纯触发器」，不承担读数。
+
+  三态锁色 / 空调激活橙 / 执行中禁用态都由 WidgetKeycap 在运行时换背景与前景，
+  布局里只放常态兜底，保证组件预览和首次渲染不会是空白。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center_vertical"
+    android:background="@drawable/widget_card_1x4"
+    android:padding="@dimen/widget_card_padding_1x4">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/widget_tile_height"
+        android:layout_gravity="center_vertical"
+        android:orientation="horizontal"
+        android:baselineAligned="false">
+
+            <FrameLayout
+                android:id="@+id/widget_slot_0"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/widget_keycap_normal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/widget_icon_0"
+                        android:layout_width="@dimen/widget_tile_icon"
+                        android:layout_height="@dimen/widget_tile_icon"
+                        android:src="@drawable/ic_widget_lock"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_label_0"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="@dimen/widget_tile_label_gap"
+                        android:includeFontPadding="false"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/widget_ink"
+                        android:text="@string/widget_label_door_lock"
+                    android:textSize="@dimen/widget_tile_label_size" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_dot_0"
+                    android:layout_width="@dimen/widget_dot"
+                    android:layout_height="@dimen/widget_dot"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/widget_dot_inset"
+                    android:src="@drawable/widget_dot_safe"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/widget_slot_1"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/widget_tile_gap"
+                android:background="@drawable/widget_keycap_normal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/widget_icon_1"
+                        android:layout_width="@dimen/widget_tile_icon"
+                        android:layout_height="@dimen/widget_tile_icon"
+                        android:src="@drawable/ic_widget_ac"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_label_1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="@dimen/widget_tile_label_gap"
+                        android:includeFontPadding="false"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/widget_ink"
+                        android:text="@string/widget_label_ac"
+                    android:textSize="@dimen/widget_tile_label_size" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_dot_1"
+                    android:layout_width="@dimen/widget_dot"
+                    android:layout_height="@dimen/widget_dot"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/widget_dot_inset"
+                    android:src="@drawable/widget_dot_safe"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/widget_slot_2"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/widget_tile_gap"
+                android:background="@drawable/widget_keycap_normal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/widget_icon_2"
+                        android:layout_width="@dimen/widget_tile_icon"
+                        android:layout_height="@dimen/widget_tile_icon"
+                        android:src="@drawable/ic_widget_trunk"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_label_2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="@dimen/widget_tile_label_gap"
+                        android:includeFontPadding="false"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/widget_ink"
+                        android:text="@string/widget_label_tailgate"
+                    android:textSize="@dimen/widget_tile_label_size" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_dot_2"
+                    android:layout_width="@dimen/widget_dot"
+                    android:layout_height="@dimen/widget_dot"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/widget_dot_inset"
+                    android:src="@drawable/widget_dot_safe"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:id="@+id/widget_slot_3"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginStart="@dimen/widget_tile_gap"
+                android:background="@drawable/widget_keycap_normal">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:orientation="vertical"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:id="@+id/widget_icon_3"
+                        android:layout_width="@dimen/widget_tile_icon"
+                        android:layout_height="@dimen/widget_tile_icon"
+                        android:src="@drawable/ic_widget_flash"
+                        android:contentDescription="@null" />
+
+                    <TextView
+                        android:id="@+id/widget_label_3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:layout_marginTop="@dimen/widget_tile_label_gap"
+                        android:includeFontPadding="false"
+                        android:ellipsize="end"
+                        android:maxLines="1"
+                        android:textColor="@color/widget_ink"
+                        android:text="@string/widget_label_flash"
+                    android:textSize="@dimen/widget_tile_label_size" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/widget_dot_3"
+                    android:layout_width="@dimen/widget_dot"
+                    android:layout_height="@dimen/widget_dot"
+                    android:layout_gravity="top|end"
+                    android:layout_margin="@dimen/widget_dot_inset"
+                    android:src="@drawable/widget_dot_safe"
+                    android:visibility="gone"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

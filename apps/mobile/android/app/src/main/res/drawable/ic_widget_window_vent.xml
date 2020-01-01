@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  air · 车窗通风
+
+  24dp 视口、单色填充 @color/widget_ink（亮暗各一套值）；强调/警示键帽上的白色或
+  深色前景由 WidgetKeycap 在运行时用 setColorFilter 覆盖，不另存多份图标。
+
+  路径取自应用内 Material Symbols 字体子集的字形轮廓（fontTools 导出，y 轴翻转），
+  与主 App 的图标字形逐像素一致。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/widget_ink"
+        android:pathData="M11.5 20Q10.25 20 9.38 19.12Q8.5 18.25 8.5 17H10.5Q10.5 17.43 10.79 17.71Q11.08 18 11.5 18Q11.93 18 12.21 17.71Q12.5 17.43 12.5 17Q12.5 16.57 12.21 16.29Q11.93 16 11.5 16H2V14H11.5Q12.75 14 13.62 14.88Q14.5 15.75 14.5 17Q14.5 18.25 13.62 19.12Q12.75 20 11.5 20ZM2 10V8H15.5Q16.15 8 16.58 7.57Q17 7.15 17 6.5Q17 5.85 16.58 5.42Q16.15 5 15.5 5Q14.85 5 14.43 5.42Q14 5.85 14 6.5H12Q12 5.02 13.01 4.01Q14.03 3 15.5 3Q16.98 3 17.99 4.01Q19 5.02 19 6.5Q19 7.97 17.99 8.99Q16.98 10 15.5 10ZM18.5 18V16Q19.15 16 19.58 15.57Q20 15.15 20 14.5Q20 13.85 19.58 13.43Q19.15 13 18.5 13H2V11H18.5Q19.98 11 20.99 12.01Q22 13.02 22 14.5Q22 15.97 20.99 16.99Q19.98 18 18.5 18Z" />
+</vector>

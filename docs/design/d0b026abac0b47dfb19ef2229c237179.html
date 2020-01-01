@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>自定义快捷指令 - P5 · 粤B·D55A8</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-highest": "#e5e2db",
+            "outline": "#747878",
+            "surface-tint": "#5f5e5e",
+            "on-primary-fixed": "#1c1b1b",
+            "surface-container-lowest": "#ffffff",
+            "surface-dim": "#dddad3",
+            "tertiary-fixed": "#dde9a2",
+            "on-error-container": "#93000a",
+            "surface": "#fcf9f2",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-fixed-variant": "#414b14",
+            "tertiary-container": "#181e00",
+            "primary-container": "#1c1b1b",
+            "on-primary-container": "#858383",
+            "on-tertiary-container": "#7e894c",
+            "outline-variant": "#c4c7c7",
+            "surface-container-high": "#ebe8e1",
+            "secondary-fixed": "#ffdbd1",
+            "inverse-surface": "#31312c",
+            "surface-container-low": "#f7f3ec",
+            "on-surface": "#1c1c18",
+            "primary-fixed-dim": "#c8c6c5",
+            "background": "#fcf9f2",
+            "on-surface-variant": "#444748",
+            "secondary-container": "#d63d00",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed-variant": "#862300",
+            "on-background": "#1c1c18",
+            "surface-variant": "#e5e2db",
+            "tertiary-fixed-dim": "#c1cd88",
+            "secondary-fixed-dim": "#ffb59f",
+            "tertiary": "#000000",
+            "inverse-primary": "#c8c6c5",
+            "surface-container": "#f1eee6",
+            "inverse-on-surface": "#f4f0e9",
+            "on-primary-fixed-variant": "#474746",
+            "error": "#ba1a1a",
+            "secondary": "#ab2f00",
+            "primary": "#000000",
+            "primary-fixed": "#e5e2e1",
+            "on-secondary-container": "#fffbff",
+            "surface-bright": "#fcf9f2",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed": "#181e00",
+            "on-error": "#ffffff",
+            "on-secondary-fixed": "#3a0a00"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem"
+          },
+          "fontFamily": {
+            "label-lg": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "body-md": ["Inter"],
+            "title-lg": ["Inter"],
+            "label-md": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "title-md": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+    .keycap-press:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-inverse-surface text-on-surface flex justify-center items-center min-h-screen antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- 390x844 Mobile Viewport Frame -->
+<div class="relative w-[390px] h-[844px] bg-surface-dim overflow-hidden flex flex-col border border-primary">
+<!-- Top ~12% Dimmed Underlying Car Control Main Interface -->
+<div class="h-[100px] w-full bg-surface relative shrink-0 overflow-hidden">
+<div class="flex justify-between items-center w-full px-4 py-3 border-b border-outline-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface text-[20px]">directions_car</span>
+<span class="font-label-lg text-label-lg text-on-surface tracking-wider">P5 · 粤B·D55A8</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">refresh</span>
+</div>
+<!-- Scrim Overlay -->
+<div class="absolute inset-0 bg-primary/45"></div>
+</div>
+<!-- Bottom Sheet Container (88% height, 4px top radius) -->
+<div class="flex-1 bg-surface-container rounded-t-lg border-t border-primary flex flex-col overflow-hidden">
+<!-- Physical Grip Handle -->
+<div class="w-full flex justify-center pt-2.5 pb-1.5 shrink-0">
+<div class="w-9 h-1 bg-outline rounded-none"></div>
+</div>
+<!-- 1. Sheet Header (1px hairline bottom) -->
+<header class="px-4 pb-3 pt-1 border-b border-outline-variant flex items-center justify-between shrink-0">
+<h1 class="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">自定义快捷指令</h1>
+<div class="flex items-center gap-2.5">
+<span class="font-label-md tabular-nums text-[12px] font-bold text-[#B83300]" id="selection-counter">已选 4 / 4</span>
+<button aria-label="关闭" class="bg-surface-container-low border border-primary flex items-center justify-center text-on-surface hover:bg-surface-container-high keycap-press transition-transform duration-75 w-[44px] h-[44px]" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</header>
+<!-- 2. Selected Slot Preview Bar (Recessed Bay) -->
+<section class="px-4 py-3 bg-surface-dim border-b border-outline-variant shrink-0">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">当前键位顺序 (01–04)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">MAX 4 SLOTS</span>
+</div>
+<div class="grid grid-cols-4 gap-2" id="preview-slots">
+<!-- Slot 01 -->
+<div class="bg-surface-container-low border border-primary p-1.5 flex flex-col justify-between h-[52px]">
+<span class="font-label-sm tabular-nums text-[12px] font-bold text-[#B83300]">01</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">中控锁</span>
+</div>
+<!-- Slot 02 -->
+<div class="bg-surface-container-low border border-primary p-1.5 flex flex-col justify-between h-[52px]">
+<span class="font-label-sm tabular-nums text-[12px] font-bold text-[#B83300]">02</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">空调</span>
+</div>
+<!-- Slot 03 -->
+<div class="bg-surface-container-low border border-primary p-1.5 flex flex-col justify-between h-[52px]">
+<span class="font-label-sm tabular-nums text-[12px] font-bold text-[#B83300]">03</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">电动尾门</span>
+</div>
+<!-- Slot 04 -->
+<div class="bg-surface-container-low border border-primary p-1.5 flex flex-col justify-between h-[52px]">
+<span class="font-label-sm tabular-nums text-[12px] font-bold text-[#B83300]">04</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">闪灯</span>
+</div>
+</div>
+</section>
+<!-- 3. 14-Item Two-Column Industrial Multi-Select Checklist -->
+<main class="flex-1 overflow-y-auto no-scrollbar px-4 py-3">
+<div class="flex items-center justify-between mb-2.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">可用车辆指令 (14)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">已选满 4 项 · 取消某项后可替换</span>
+</div>
+<div class="grid grid-cols-2 gap-2" id="command-grid">
+<!-- 1. 中控锁 (Selected) -->
+<button class="cmd-item bg-surface-container-low border border-primary px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="中控锁" data-selected="true" data-short="中控锁" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface shrink-0">lock</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">中控锁</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-secondary-container border border-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[12px] text-on-secondary-container">check</span>
+</span>
+</button>
+<!-- 2. 空调开关 (Selected) -->
+<button class="cmd-item bg-surface-container-low border border-primary px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="空调开关" data-selected="true" data-short="空调" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface shrink-0">ac_unit</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">空调开关</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-secondary-container border border-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[12px] text-on-secondary-container">check</span>
+</span>
+</button>
+<!-- 3. 电动尾门 · 蓝牙 (Selected) -->
+<button class="cmd-item bg-surface-container-low border border-primary px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="电动尾门 · 蓝牙" data-selected="true" data-short="电动尾门" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface shrink-0">bluetooth</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">电动尾门 · 蓝牙</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-secondary-container border border-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[12px] text-on-secondary-container">check</span>
+</span>
+</button>
+<!-- 4. 闪灯 (Selected) -->
+<button class="cmd-item bg-surface-container-low border border-primary px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="闪灯" data-selected="true" data-short="闪灯" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface shrink-0">flashlight_on</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium truncate">闪灯</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-secondary-container border border-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[12px] text-on-secondary-container">check</span>
+</span>
+</button>
+<!-- 5. 开启临停 -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="开启临停" data-selected="false" data-short="开启临停" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">local_parking</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">开启临停</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 6. 车窗通风 -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="车窗通风" data-selected="false" data-short="车窗通风" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">air</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">车窗通风</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 7. 关闭车窗 -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="关闭车窗" data-selected="false" data-short="关闭车窗" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">window</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">关闭车窗</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 8. 打开遮阳帘 -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="打开遮阳帘" data-selected="false" data-short="开遮阳帘" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">wb_sunny</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">打开遮阳帘</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 9. 关闭遮阳帘 -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="关闭遮阳帘" data-selected="false" data-short="关遮阳帘" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">blinds_closed</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">关闭遮阳帘</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 10. 鸣笛 -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="鸣笛" data-selected="false" data-short="鸣笛" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">campaign</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">鸣笛</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 11. 极速降温 18°C -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="极速降温 18°C" data-selected="false" data-short="极速降温" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">severe_cold</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">极速降温 18°C</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 12. 极速升温 32°C -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="极速升温 32°C" data-selected="false" data-short="极速升温" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">local_fire_department</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">极速升温 32°C</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 13. 高温抑菌 32°C -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="高温抑菌 32°C" data-selected="false" data-short="高温抑菌" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">sanitizer</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">高温抑菌 32°C</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+<!-- 14. 哨兵模式 -->
+<button class="cmd-item bg-surface-container-low border border-outline-variant px-2.5 py-2.5 flex items-center justify-between gap-2 text-left transition-colors" data-cmd="哨兵模式" data-selected="false" data-short="哨兵模式" type="button">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant shrink-0">visibility</span>
+<span class="font-body-sm text-body-sm text-on-surface truncate">哨兵模式</span>
+</div>
+<span class="cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0"></span>
+</button>
+</div>
+</main>
+<!-- 4. Fixed Bottom Dual Hardware Keycap Action Bar -->
+<footer class="px-4 py-3 bg-surface-container border-t border-primary flex items-center gap-3 shrink-0">
+<button class="flex-1 h-11 bg-surface-container-low border border-primary border-b-[3px] font-label-lg text-label-lg text-on-surface flex items-center justify-center keycap-press transition-transform duration-75" type="button">
+          取消
+        </button>
+<button class="flex-[1.4] h-11 border border-primary border-b-[3px] font-label-lg text-label-lg flex items-center justify-center keycap-press transition-transform duration-75 bg-[#D63D00] text-[#FFFFFF]" id="save-btn" type="button">
+          保存配置
+        </button>
+</footer>
+</div>
+</div>
+<script>
+    (function () {
+      const grid = document.getElementById('command-grid');
+      const previewSlots = document.getElementById('preview-slots');
+      const counter = document.getElementById('selection-counter');
+      const items = Array.from(grid.querySelectorAll('.cmd-item'));
+
+      let selectedOrder = items
+        .filter(el => el.dataset.selected === 'true')
+        .map(el => el.dataset.cmd);
+
+      function render() {
+        counter.textContent = `已选 ${selectedOrder.length} / 4`;
+
+        // Update checklist items
+        items.forEach(el => {
+          const cmd = el.dataset.cmd;
+          const isSelected = selectedOrder.includes(cmd);
+          el.dataset.selected = isSelected ? 'true' : 'false';
+          const check = el.querySelector('.cmd-check');
+          const label = el.querySelector('.font-body-sm');
+
+          if (isSelected) {
+            el.classList.remove('border-outline-variant');
+            el.classList.add('border-primary');
+            label.classList.add('font-medium');
+            check.className = 'cmd-check w-4 h-4 bg-secondary-container border border-primary flex items-center justify-center shrink-0';
+            check.innerHTML = '<span class="material-symbols-outlined text-[12px] text-on-secondary-container">check</span>';
+          } else {
+            el.classList.remove('border-primary');
+            el.classList.add('border-outline-variant');
+            label.classList.remove('font-medium');
+            check.className = 'cmd-check w-4 h-4 bg-surface-dim border border-outline-variant flex items-center justify-center shrink-0';
+            check.innerHTML = '';
+          }
+        });
+
+        // Update 4-slot preview bar
+        const slots = previewSlots.children;
+        for (let i = 0; i < 4; i++) {
+          const slot = slots[i];
+          const cmd = selectedOrder[i];
+          const num = `0${i + 1}`;
+          if (cmd) {
+            const itemEl = items.find(el => el.dataset.cmd === cmd);
+            const shortName = itemEl ? itemEl.dataset.short : cmd;
+            slot.className = 'bg-surface-container-low border border-primary p-1.5 flex flex-col justify-between h-[52px]';
+            slot.innerHTML = `
+              <span class="font-label-sm text-label-sm text-secondary-container tabular-nums">${num}</span>
+              <span class="font-body-sm text-body-sm text-on-surface font-medium truncate">${shortName}</span>
+            `;
+          } else {
+            slot.className = 'bg-surface-container border border-outline-variant p-1.5 flex flex-col justify-between h-[52px]';
+            slot.innerHTML = `
+              <span class="font-label-sm text-label-sm text-on-surface-variant tabular-nums">${num}</span>
+              <span class="font-body-sm text-body-sm text-on-surface-variant truncate">—</span>
+            `;
+          }
+        }
+      }
+
+      items.forEach(el => {
+        el.addEventListener('click', () => {
+          const cmd = el.dataset.cmd;
+          const idx = selectedOrder.indexOf(cmd);
+          if (idx > -1) {
+            selectedOrder.splice(idx, 1);
+          } else if (selectedOrder.length < 4) {
+            selectedOrder.push(cmd);
+          }
+          render();
+        });
+      });
+    })();
+  </script>
+</body></html>

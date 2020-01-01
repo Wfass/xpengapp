@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<title>小鹏友 · 状态</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "primary-container": "#1c1b1b",
+            "on-tertiary-fixed-variant": "#414b14",
+            "surface": "#fcf9f2",
+            "on-background": "#1c1c18",
+            "inverse-on-surface": "#f4f0e9",
+            "background": "#fcf9f2",
+            "secondary": "#ab2f00",
+            "secondary-fixed-dim": "#ffb59f",
+            "on-primary-container": "#858383",
+            "tertiary-fixed": "#dde9a2",
+            "inverse-surface": "#31312c",
+            "on-surface": "#1c1c18",
+            "on-primary-fixed-variant": "#474746",
+            "on-secondary-container": "#fffbff",
+            "on-secondary-fixed-variant": "#862300",
+            "surface-bright": "#fcf9f2",
+            "surface-container-highest": "#e5e2db",
+            "secondary-container": "#d63d00",
+            "error-container": "#ffdad6",
+            "on-primary": "#ffffff",
+            "surface-container-high": "#ebe8e1",
+            "surface-container-low": "#f7f3ec",
+            "primary": "#000000",
+            "on-tertiary": "#ffffff",
+            "surface-tint": "#5f5e5e",
+            "error": "#ba1a1a",
+            "primary-fixed": "#e5e2e1",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed": "#ffdbd1",
+            "tertiary": "#000000",
+            "on-tertiary-fixed": "#181e00",
+            "outline-variant": "#c4c7c7",
+            "surface-dim": "#dddad3",
+            "on-surface-variant": "#444748",
+            "on-secondary": "#ffffff",
+            "surface-container": "#f1eee6",
+            "surface-variant": "#e5e2db",
+            "primary-fixed-dim": "#c8c6c5",
+            "on-error-container": "#93000a",
+            "on-secondary-fixed": "#3a0a00",
+            "on-error": "#ffffff",
+            "tertiary-fixed-dim": "#c1cd88",
+            "inverse-primary": "#c8c6c5",
+            "tertiary-container": "#181e00",
+            "on-primary-fixed": "#1c1b1b",
+            "outline": "#747878",
+            "on-tertiary-container": "#7e894c"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "body-md": ["Inter"],
+            "label-sm": ["JetBrains Mono"],
+            "headline-lg": ["Space Grotesk"],
+            "body-lg": ["Inter"],
+            "label-lg": ["JetBrains Mono"],
+            "body-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "headline-lg-mobile": ["Space Grotesk"],
+            "label-md": ["JetBrains Mono"],
+            "headline-md": ["Space Grotesk"],
+            "headline-sm": ["Space Grotesk"],
+            "title-lg": ["Inter"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.06em", "fontWeight": "500" }],
+            "headline-lg": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["13px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }],
+            "title-md": ["15px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "headline-sm": ["20px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      background-color: #fcf9f2;
+      color: #1c1c18;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen flex justify-center">
+<div class="w-full max-w-[390px] min-h-screen bg-surface-container-high flex flex-col relative pb-20">
+<!-- 1. 顶栏 TopAppBar -->
+<header class="sticky top-0 z-40 bg-surface flex justify-between items-center w-full px-4 py-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface text-[20px]" data-icon="directions_car">directions_car</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface tracking-wider">P5 · 粤B·D55A8</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container inline-block"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">在线</span>
+</div>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-fixed-variant inline-block"></span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">蓝牙</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]" data-icon="refresh">refresh</span>
+</div>
+</header>
+<!-- 1px Hairline Divider -->
+<div class="w-full h-px bg-outline-variant"></div>
+<!-- Main Technical Specification Canvas -->
+<main class="flex-1 px-4 py-4 space-y-5">
+<!-- 2. 电池与充电扩展区 -->
+<section aria-label="电池与充电扩展区">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">01 // 电池与充电系统</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">只读遥测</span>
+</div>
+<!-- 顶部大等宽指标 -->
+<div class="grid grid-cols-3 border border-outline-variant bg-surface-dim">
+<div class="p-2.5 border-r border-outline-variant">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">剩余续航</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tabular-nums leading-none">412<span class="font-label-sm text-label-sm ml-0.5 text-on-surface-variant">km</span></div>
+</div>
+<div class="p-2.5 border-r border-outline-variant">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">电量</div>
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface tabular-nums leading-none">78<span class="font-label-sm text-label-sm ml-0.5 text-on-surface-variant">%</span></div>
+</div>
+<div class="p-2.5">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">总里程</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface tabular-nums mt-1.5">42,180 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">km</span></div>
+</div>
+</div>
+<!-- 充电限制上限：纯只读精密刻度尺 -->
+<div class="mt-3 p-3 bg-surface-container border border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-label-md text-on-surface">充电上限 · 只读 90%</span>
+<span class="font-label-sm text-label-sm text-secondary">MAX 90%</span>
+</div>
+<!-- Precision Scale Ruler (Read-Only, NO thumb/dot) -->
+<div class="relative w-full h-5 bg-surface-dim border border-outline-variant overflow-hidden">
+<!-- Current SOC 78% Fill -->
+<div class="h-full bg-primary-container" style="width: 78%;"></div>
+<!-- 90% Limit Marker Line -->
+<div class="absolute top-0 bottom-0 w-0.5 bg-secondary-container" style="left: 90%;"></div>
+<!-- Scale Ticks -->
+<div class="absolute inset-0 flex justify-between px-0 pointer-events-none">
+<span class="w-px h-2 bg-outline self-end"></span>
+<span class="w-px h-1.5 bg-outline-variant self-end"></span>
+<span class="w-px h-2 bg-outline self-end"></span>
+<span class="w-px h-1.5 bg-outline-variant self-end"></span>
+<span class="w-px h-2.5 bg-on-surface self-end"></span>
+<span class="w-px h-1.5 bg-outline-variant self-end"></span>
+<span class="w-px h-2 bg-outline self-end"></span>
+<span class="w-px h-1.5 bg-outline-variant self-end"></span>
+<span class="w-px h-2 bg-outline self-end"></span>
+<span class="w-px h-1.5 bg-outline-variant self-end"></span>
+<span class="w-px h-2 bg-outline self-end"></span>
+</div>
+</div>
+<div class="flex justify-between mt-1 font-label-sm text-label-sm text-on-surface-variant tabular-nums">
+<span>0%</span>
+<span>50%</span>
+<span class="text-secondary font-semibold">90%</span>
+<span>100%</span>
+</div>
+</div>
+<!-- 规则线键值表 -->
+<div class="mt-3 border-t border-outline-variant">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">快充口状态</span>
+<span class="font-label-md text-label-md text-on-surface">已关闭</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">慢充口状态</span>
+<span class="font-label-md text-label-md text-on-surface">已关闭</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">预计充满</span>
+<span class="font-label-md text-label-md text-on-surface-variant">未充电</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">预约充电</span>
+<span class="font-label-md text-label-md text-on-surface-variant">未设置</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">电池保温</span>
+<span class="font-label-md text-label-md text-on-surface">待机</span>
+</div>
+</div>
+</section>
+<!-- 3. 上次充电统计区 (2x2 精密数据格) -->
+<section aria-label="上次充电统计区">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">02 // 上次充电统计</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">DC 快充</span>
+</div>
+<div class="grid grid-cols-2 border border-outline-variant bg-surface-container">
+<div class="p-3 border-r border-b border-outline-variant">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">用电量</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface tabular-nums">34.6 kWh</div>
+</div>
+<div class="p-3 border-b border-outline-variant">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">充电时长</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface tabular-nums">52 min</div>
+</div>
+<div class="p-3 border-r border-outline-variant">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">完成时间</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface tabular-nums">02-06 21:40</div>
+</div>
+<div class="p-3">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">增加续航</div>
+<div class="font-label-lg text-label-lg font-bold text-on-tertiary-fixed-variant tabular-nums">+218 km</div>
+</div>
+</div>
+</section>
+<!-- 4. 四轮胎压监测区 (纯内联 SVG) -->
+<section aria-label="四轮胎压监测区">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">03 // 四轮胎压监测</span>
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-on-tertiary-container inline-block"></span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">四轮正常</span>
+</div>
+</div>
+<div class="relative bg-surface-container border border-outline-variant p-3">
+<div class="grid grid-cols-3 items-center gap-2">
+<!-- Left Wheels Readouts -->
+<div class="flex flex-col justify-between h-44 py-2">
+<div class="bg-surface-dim border border-outline-variant p-2">
+<div class="font-label-sm text-label-sm text-on-surface-variant">左前 FL</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface tabular-nums mt-0.5">2.5 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">bar</span></div>
+</div>
+<div class="bg-surface-dim border border-outline-variant p-2">
+<div class="font-label-sm text-label-sm text-on-surface-variant">左后 RL</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface tabular-nums mt-0.5">2.4 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">bar</span></div>
+</div>
+</div>
+<!-- Center Pure Inline SVG Top-Down Sedan Wireframe -->
+<div class="flex justify-center items-center">
+<svg class="w-28 h-48" fill="none" viewbox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+<!-- Leader lines to wheels -->
+<line stroke="#171717" stroke-dasharray="2 2" stroke-width="0.75" x1="0" x2="26" y1="42" y2="42"></line>
+<line stroke="#171717" stroke-dasharray="2 2" stroke-width="0.75" x1="94" x2="120" y1="42" y2="42"></line>
+<line stroke="#171717" stroke-dasharray="2 2" stroke-width="0.75" x1="0" x2="26" y1="154" y2="154"></line>
+<line stroke="#171717" stroke-dasharray="2 2" stroke-width="0.75" x1="94" x2="120" y1="154" y2="154"></line>
+<!-- Front & Rear Axles -->
+<line stroke="#c4c7c7" stroke-width="1" x1="28" x2="92" y1="42" y2="42"></line>
+<line stroke="#c4c7c7" stroke-width="1" x1="28" x2="92" y1="154" y2="154"></line>
+<line stroke="#c4c7c7" stroke-dasharray="3 3" stroke-width="0.75" x1="60" x2="60" y1="16" y2="184"></line>
+<!-- 4 Wheels -->
+<rect fill="#dcd8d0" height="28" rx="1" stroke="#171717" stroke-width="1" width="8" x="24" y="28"></rect>
+<rect fill="#dcd8d0" height="28" rx="1" stroke="#171717" stroke-width="1" width="8" x="88" y="28"></rect>
+<rect fill="#dcd8d0" height="28" rx="1" stroke="#171717" stroke-width="1" width="8" x="24" y="140"></rect>
+<rect fill="#dcd8d0" height="28" rx="1" stroke="#171717" stroke-width="1" width="8" x="88" y="140"></rect>
+<!-- Sedan Body Outline -->
+<path d="M36 22 C36 14, 84 14, 84 22 L88 46 L88 156 L84 180 C84 186, 36 186, 36 180 L32 156 L32 46 Z" fill="#e5e2db" stroke="#171717" stroke-width="1"></path>
+<!-- Windshield & Rear Glass -->
+<path d="M39 54 L81 54 L78 76 L42 76 Z" fill="#dcd8d0" stroke="#171717" stroke-width="1"></path>
+<path d="M42 132 L78 132 L81 154 L39 154 Z" fill="#dcd8d0" stroke="#171717" stroke-width="1"></path>
+<!-- Roofline -->
+<rect fill="none" height="56" stroke="#171717" stroke-width="1" width="36" x="42" y="76"></rect>
+<!-- Side Mirrors -->
+<path d="M32 58 L25 61 L25 66 L32 65" stroke="#171717" stroke-width="1"></path>
+<path d="M88 58 L95 61 L95 66 L88 65" stroke="#171717" stroke-width="1"></path>
+</svg>
+</div>
+<!-- Right Wheels Readouts -->
+<div class="flex flex-col justify-between h-44 py-2">
+<div class="bg-surface-dim border border-outline-variant p-2 text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">右前 FR</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface tabular-nums mt-0.5">2.5 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">bar</span></div>
+</div>
+<div class="bg-surface-dim border border-outline-variant p-2 text-right">
+<div class="font-label-sm text-label-sm text-on-surface-variant">右后 RR</div>
+<div class="font-label-lg text-label-lg font-bold text-on-surface tabular-nums mt-0.5">2.5 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">bar</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 5. 定位与行驶遥测区 -->
+<section aria-label="定位与行驶遥测区">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">04 // 定位与行驶遥测</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">GNSS</span>
+</div>
+<div class="border-t border-outline-variant">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">经纬度</span>
+<span class="font-label-md text-label-md text-on-surface tabular-nums">22.5431°N, 114.0579°E</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">航向角</span>
+<span class="font-label-md text-label-md text-on-surface tabular-nums">142° 东南</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">车速</span>
+<span class="font-label-md text-label-md text-on-surface tabular-nums">0 km/h</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">坐标系</span>
+<span class="font-label-md text-label-md text-on-surface">GCJ-02</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">电源状态</span>
+<span class="font-label-md text-label-md text-on-surface">已下电</span>
+</div>
+</div>
+</section>
+<!-- 6. 低频只读状态区 -->
+<section aria-label="低频只读状态区">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant tracking-widest">05 // 低频只读状态</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">SYS-REG</span>
+</div>
+<div class="border-t border-outline-variant">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">远程启动</span>
+<span class="font-label-md text-label-md text-on-surface-variant">未启动</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">哨兵影像</span>
+<span class="font-label-md text-label-md text-on-surface">待机</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">哨兵灵敏度</span>
+<span class="font-label-md text-label-md text-on-surface">中</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">维修模式</span>
+<span class="font-label-md text-label-md text-on-surface-variant">关闭</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant">
+<span class="font-body-sm text-body-sm text-on-surface-variant">主驾座椅</span>
+<span class="font-label-md text-label-md text-on-surface-variant">加热关 · 通风关</span>
+</div>
+</div>
+</section>
+</main>
+<!-- 7. 底部 3 段硬件导航栏 BottomNavBar -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-[390px] mx-auto z-50 bg-surface-container flex justify-around items-center px-2 pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-4 flex-1" href="#">
+<span class="material-symbols-outlined text-[20px] mb-0.5" data-icon="tune">tune</span>
+<span class="font-label-md text-label-md">车控</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary rounded-none py-2 px-4 flex-1" href="#">
+<span class="material-symbols-outlined text-[20px] mb-0.5" data-icon="analytics">analytics</span>
+<span class="font-label-md text-label-md">状态</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant py-2 px-4 flex-1" href="#">
+<span class="material-symbols-outlined text-[20px] mb-0.5" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">设置</span>
+</a>
+</nav>
+</div>
+</body></html>

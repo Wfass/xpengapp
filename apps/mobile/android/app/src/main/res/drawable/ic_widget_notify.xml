@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  前台服务通知的小图标：系统会把小图标整体染成白色单色，所以这里只画形状。
+  只在「普通 startService 被系统拒绝、退到前台服务」这条罕见路径上才会出现。
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M8,10 V7 a4,4 0 0 1 8,0 v3 h1 a2,2 0 0 1 2,2 v7 a2,2 0 0 1 -2,2 H7 a2,2 0 0 1 -2,-2 v-7 a2,2 0 0 1 2,-2 z M10,10 h4 V7 a2,2 0 0 0 -4,0 z" />
+</vector>
